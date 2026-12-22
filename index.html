@@ -358,6 +358,8 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
         <div class="account-actions">
           <button class="btn secondary" id="exportCsvBtn" type="button">匯出成績 CSV</button>
           <button class="btn secondary" id="exportJsonBtn" type="button">匯出進度備份</button>
+          <button class="btn mint" id="importJsonBtn" type="button">匯入進度備份</button>
+          <input id="importJsonFile" type="file" accept=".json,application/json" style="display:none" aria-label="選擇進度備份 JSON 檔">
           <button class="btn lav" id="logoutBtn" type="button">登出</button>
           <button class="btn secondary" id="resetBtn" type="button">重置我的進度</button>
         </div>
@@ -1596,6 +1598,66 @@ function exportJson(){
     JSON.stringify({account:acc.displayName,exportedAt:nowStr(),data:d},null,2),
     "application/json;charset=utf-8");
 }
+
+function mergeImportedData(incoming){
+  const d = currentData();
+  if(!d || !incoming || typeof incoming !== "object") return false;
+  const arr = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+  const union = (a,b) => [...new Set([...(a||[]), ...arr(b)])];
+  d.points = Math.max(d.points||0, Math.min(100000, Number(incoming.points)||0));
+  d.favorites = union(d.favorites, incoming.favorites);
+  d.learned = union(d.learned, incoming.learned);
+  d.awarded = union(d.awarded, incoming.awarded);
+  d.badges = union(d.badges, incoming.badges);
+  d.quizCorrectWords = union(d.quizCorrectWords, incoming.quizCorrectWords);
+  d.builderWords = union(d.builderWords, incoming.builderWords);
+  d.loginDays = union(d.loginDays, incoming.loginDays);
+  const st = incoming.stats || {};
+  d.stats.quizAttempts = Math.max(d.stats.quizAttempts||0, Number(st.quizAttempts)||0);
+  d.stats.quizCorrect = Math.max(d.stats.quizCorrect||0, Number(st.quizCorrect)||0);
+  d.stats.builderDone = Math.max(d.stats.builderDone||0, Number(st.builderDone)||0);
+  const seen = new Set();
+  d.activity = [...(d.activity||[]), ...(Array.isArray(incoming.activity)?incoming.activity:[])]
+    .filter(a => a && a.time && a.text)
+    .filter(a => { const k = a.time+"|"+a.text; if(seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a,b) => String(b.time).localeCompare(String(a.time)))
+    .slice(0,200);
+  if(incoming.lastLogin && String(incoming.lastLogin) > String(d.lastLogin||"")) d.lastLogin = String(incoming.lastLogin);
+  favorites = new Set(d.favorites);
+  learned = new Set(d.learned);
+  return true;
+}
+function importJsonFile(file){
+  const msg = $("#dashMsg");
+  if(!currentAccount()){ if(msg) msg.textContent = "請先登入，再匯入進度備份。"; return; }
+  if(!file) return;
+  if(file.size > 1024*1024){ if(msg) msg.textContent = "備份檔太大了，請確認選的是進度備份 JSON 檔。"; return; }
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const parsed = JSON.parse(String(reader.result||"").replace(/^\ufeff/,""));
+      const data = parsed && parsed.data ? parsed.data : parsed;
+      if(!data || typeof data.points === "undefined" || !Array.isArray(data.learned)){
+        if(msg) msg.textContent = "這個檔案不是馬卡龍進度備份，請重新選擇。";
+        return;
+      }
+      const who = parsed.account ? "「"+parsed.account+"」" : "備份檔";
+      const ok = confirm("要把"+who+"的進度合併到目前帳號嗎？\n馬卡龍幣："+(Number(data.points)||0)+"｜已學會："+data.learned.length+" 個單字\n合併方式：取較高分數、單字與徽章聯集，不會刪除目前進度。");
+      if(!ok) return;
+      if(mergeImportedData(data)){
+        checkBadges(true);
+        logActivity("匯入進度備份");
+        persistProgress();
+        renderCards();
+        if(msg) msg.textContent = "進度匯入完成，已自動同步到老師的 Google Sheet 後台。";
+        toast("進度匯入完成！");
+      }
+    }catch(e){
+      if(msg) msg.textContent = "讀取備份檔失敗，請確認檔案沒有損壞。";
+    }
+  };
+  reader.readAsText(file);
+}
 function renderTeacherOverview(){
   const box=$("#teacherOverview"); if(!box) return;
   accounts=loadAccounts();
@@ -1964,6 +2026,8 @@ $("#authPass").addEventListener("keydown", e=>{ if(e.key==="Enter") loginAccount
 $("#logoutBtn").addEventListener("click", logoutAccount);
 $("#exportCsvBtn").addEventListener("click", exportCsv);
 $("#exportJsonBtn").addEventListener("click", exportJson);
+$("#importJsonBtn").addEventListener("click", function(){ $("#importJsonFile").click(); });
+$("#importJsonFile").addEventListener("change", function(e){ importJsonFile(e.target.files[0]); e.target.value=""; });
 $("#resetBtn").addEventListener("click", ()=>{
   const acc=currentAccount(); if(!acc) return;
   if(!confirm("確定要重置 "+acc.displayName+" 的進度、成績與獎勵嗎？此動作無法復原。")) return;
