@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>馬卡龍英文單字派對｜字首・字根・字尾 × 流行歌曲 × 莎士比亞 × 經典名著</title>
+<meta name="description" content="高中、高職英文單字互動網站：用馬卡龍配色、流行與經典歌曲歌詞、莎士比亞名句與經典名著，輕鬆拆解字首、字根與字尾。紅焰教學製作。">
+<style>
+:root{
+  --bg:#fff8f1; --bg2:#fff1f6; --card:#ffffff; --ink:#43304d; --muted:#6f5a78;
+  --pink:#ffd6e7; --pink-deep:#c2185b; --mint:#c8f2dc; --mint-deep:#00796b;
+  --lav:#e3d7ff; --lav-deep:#5e35b1; --lemon:#fff0b8; --lemon-deep:#8a6d00;
+  --sky:#cdeffd; --sky-deep:#0277bd; --peach:#ffdcc4; --peach-deep:#b84a00;
+  --line:#f0d9e8; --shadow:0 14px 34px rgba(194,24,91,.13);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:17px}
+html.large{font-size:19.5px}
+body{
+  margin:0;color:var(--ink);line-height:1.65;
+  font-family:"Baloo 2","Comic Sans MS","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255,214,231,.85) 0 90px, transparent 91px),
+    radial-gradient(circle at 94% 12%, rgba(200,242,220,.9) 0 110px, transparent 111px),
+    radial-gradient(circle at 88% 88%, rgba(227,215,255,.8) 0 130px, transparent 131px),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  min-height:100vh;transition:background .3s,color .3s;
+}
+body.night{
+  --bg:#24182e;--bg2:#2d1d3a;--card:#382747;--ink:#fff4fa;--muted:#e4d3ee;
+  --line:#5b4370;--shadow:0 14px 34px rgba(0,0,0,.35);
+  --pink:#5c2b47;--mint:#1f4d43;--lav:#42306e;--lemon:#5c4d14;--sky:#174a63;--peach:#5c3620;
+  --pink-deep:#ffb7d5;--mint-deep:#8ff0d2;--lav-deep:#cdb8ff;--lemon-deep:#ffe58a;--sky-deep:#9be2ff;--peach-deep:#ffc39b;
+}
+a{color:var(--pink-deep)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--sky-deep);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1180px,94vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:3.2rem 0 2.2rem;text-align:center}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-block;background:var(--lemon);color:var(--lemon-deep);font-weight:800;
+  padding:.35rem 1.1rem;border-radius:999px;border:2px dashed var(--lemon-deep);letter-spacing:.08em}
+h1{font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.15;margin:.7rem 0 .4rem;font-weight:900}
+h1 .c1{color:var(--pink-deep)} h1 .c2{color:var(--mint-deep)} h1 .c3{color:var(--lav-deep)}
+.subtitle{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:760px;margin:0 auto}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;min-height:52px;padding:.65rem 1.35rem;
+  border-radius:999px;border:3px solid transparent;font-weight:800;text-decoration:none;
+  background:var(--pink-deep);color:#fff;box-shadow:0 8px 20px rgba(194,24,91,.28);
+  transition:transform .15s, box-shadow .15s;
+}
+body.night .btn{background:#d94f7a;color:#fff}
+.btn:hover{transform:translateY(-3px) rotate(-.5deg)}
+.btn.secondary{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.btn.mint{background:var(--mint);color:var(--mint-deep);border-color:var(--mint-deep)}
+.btn.lav{background:var(--lav);color:var(--lav-deep);border-color:var(--lav-deep)}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.3rem}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.35rem 1rem;font-weight:700;box-shadow:var(--shadow)}
+.stat b{color:var(--pink-deep);font-size:1.15em}
+.macaron{position:absolute;z-index:0;width:104px;height:64px;border-radius:52px;opacity:.8;pointer-events:none;
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.06), 0 12px 24px rgba(67,48,77,.16);animation:float 5s ease-in-out infinite}
+.macaron::before{content:"";position:absolute;left:4px;right:4px;top:26px;height:13px;border-radius:8px;background:#fffdf8;
+  box-shadow:0 2px 0 rgba(67,48,77,.08)}
+.macaron::after{content:"";position:absolute;left:16px;top:10px;width:26px;height:10px;border-radius:999px;background:rgba(255,255,255,.65);transform:rotate(-14deg)}
+.m1{left:3%;top:16%;background:#ffb7d5;transform:rotate(-12deg)}
+.m2{right:3%;top:12%;background:#9fe8c6;animation-delay:1.2s}
+.m3{left:2%;top:58%;background:#c9b8ff;width:64px;height:42px;animation-delay:.6s}
+.m4{right:2%;top:54%;background:#ffe58a;width:68px;height:44px;animation-delay:1.8s}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-14px}}
+@media (max-width:1100px){.m3,.m4{display:none}}
+@media (max-width:760px){.macaron{width:56px;height:38px;opacity:.55}.m1{left:-18px}.m2{right:-18px}}
+
+/* ---------- Nav / toolbar ---------- */
+nav.sticky{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:color-mix(in srgb, var(--bg) 86%, transparent);border-block:2px dashed var(--line)}
+nav.sticky .wrap{display:flex;gap:.5rem;align-items:center;padding:.55rem 0;overflow-x:auto;scrollbar-width:none}
+nav.sticky a{white-space:nowrap;text-decoration:none;font-weight:800;color:var(--ink);
+  padding:.5rem 1rem;border-radius:999px;background:var(--card);border:2px solid var(--line)}
+nav.sticky a:hover{background:var(--pink)}
+nav.sticky .spacer{flex:1}
+.icon-btn{white-space:nowrap;min-height:46px;padding:.45rem 1rem;border-radius:999px;font-weight:800;
+  background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.icon-btn[aria-pressed="true"]{background:var(--lemon);color:var(--lemon-deep);border-color:var(--lemon-deep)}
+
+section{padding:2.4rem 0 .6rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:.2rem 0 .3rem;font-weight:900}
+h2 .dot{color:var(--pink-deep)}
+.lead{color:var(--muted);max-width:820px;margin:.2rem 0 1.2rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:.5rem;background:var(--card);
+  border:3px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1.1rem;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);min-height:44px;outline:none;min-width:0}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{min-height:48px;padding:.5rem 1.1rem;border-radius:999px;border:3px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:800;transition:transform .12s}
+.pill:hover{transform:translateY(-2px)}
+.pill.active{background:var(--pink);border-color:var(--pink-deep);color:var(--pink-deep)}
+.pill.active[data-filter="song"]{background:var(--sky);border-color:var(--sky-deep);color:var(--sky-deep)}
+.pill.active[data-filter="shakespeare"]{background:var(--lav);border-color:var(--lav-deep);color:var(--lav-deep)}
+.pill.active[data-filter="classic"]{background:var(--peach);border-color:var(--peach-deep);color:var(--peach-deep)}
+.result-note{color:var(--muted);font-weight:700}
+
+/* ---------- Word cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.15rem}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.25rem 1.1rem;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s}
+.card:hover{transform:translateY(-5px) rotate(-.35deg)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:16px;background:var(--pink)}
+.card.song::before{background:repeating-linear-gradient(90deg,var(--sky) 0 34px,var(--mint) 34px 68px,var(--lemon) 68px 102px)}
+.card.shakespeare::before{background:repeating-linear-gradient(90deg,var(--lav) 0 34px,var(--pink) 34px 68px,var(--peach) 68px 102px)}
+.card.classic::before{background:repeating-linear-gradient(90deg,var(--peach) 0 34px,var(--lemon) 34px 68px,var(--mint) 68px 102px)}
+.card.highlight{outline:5px solid var(--lemon-deep);outline-offset:3px}
+.card-top{display:flex;align-items:flex-start;gap:.6rem;margin-top:.45rem}
+.word{font-size:2rem;font-weight:900;line-height:1.1;letter-spacing:.01em}
+.ipa{color:var(--muted);font-weight:700}
+.pos{display:inline-block;background:var(--lemon);color:var(--lemon-deep);border-radius:999px;
+  padding:.05rem .7rem;font-weight:900;font-size:.9rem;margin-left:.35rem;vertical-align:middle}
+.zh{font-size:1.18rem;font-weight:800;color:var(--pink-deep)}
+.card-actions{margin-left:auto;display:flex;gap:.35rem;flex-shrink:0}
+.mini-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);
+  color:var(--ink);font-size:1.15rem;display:grid;place-items:center}
+.mini-btn[aria-pressed="true"]{background:var(--pink);border-color:var(--pink-deep);color:var(--pink-deep)}
+.mini-btn.learned[aria-pressed="true"]{background:var(--mint);border-color:var(--mint-deep);color:var(--mint-deep)}
+.parts{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem;margin:.85rem 0}
+.part{border-radius:18px;padding:.45rem .8rem;text-align:center;border:2px dashed rgba(67,48,77,.25);min-width:74px}
+.part b{display:block;font-size:1.12rem;line-height:1.25}
+.part span{font-size:.88rem;color:var(--muted);font-weight:700}
+.part.prefix{background:var(--pink)} .part.root{background:var(--mint)}
+.part.suffix{background:var(--lav)} .part.compound{background:var(--lemon)}
+.plus{align-self:center;font-weight:900;color:var(--muted);font-size:1.2rem}
+blockquote{margin:.8rem 0;padding:.85rem 1rem;background:var(--bg);border-left:8px solid var(--pink-deep);
+  border-radius:0 18px 18px 0;font-size:1.12rem}
+.card.song blockquote{border-left-color:var(--sky-deep)}
+.card.shakespeare blockquote{border-left-color:var(--lav-deep)}
+.card.classic blockquote{border-left-color:var(--peach-deep)}
+blockquote mark{background:var(--lemon);color:inherit;padding:0 .25rem;border-radius:8px;font-weight:900}
+body.night blockquote mark{color:#43304d}
+.trans{color:var(--muted);margin-top:.35rem;font-size:.98rem}
+.source{font-size:.94rem;font-weight:700;margin:.55rem 0}
+.source .tag{display:inline-block;border-radius:999px;padding:.08rem .7rem;margin-right:.4rem;font-size:.85rem}
+.tag.song{background:var(--sky);color:var(--sky-deep)} .tag.shakespeare{background:var(--lav);color:var(--lav-deep)} .tag.classic{background:var(--peach);color:var(--peach-deep)}
+.tip{background:var(--bg2);border:2px dashed var(--line);border-radius:18px;padding:.7rem .95rem;margin:.7rem 0}
+.tip b{color:var(--mint-deep)}
+.family{font-size:.95rem;color:var(--muted)}
+.family b{color:var(--ink)}
+.card-foot{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+.yt{display:inline-flex;align-items:center;gap:.45rem;min-height:50px;padding:.55rem 1.15rem;border-radius:999px;
+  background:#e62117;color:#fff;font-weight:900;text-decoration:none;box-shadow:0 8px 18px rgba(230,33,23,.3)}
+.yt:hover{transform:translateY(-2px)}
+.speak{min-height:50px;padding:.55rem 1.15rem;border-radius:999px;border:3px solid var(--mint-deep);
+  background:var(--mint);color:var(--mint-deep);font-weight:900}
+body.hide-answers .answer{filter:blur(7px);user-select:none;transition:filter .25s}
+body.hide-answers .card.revealed .answer{filter:none}
+.empty{display:none;text-align:center;padding:2.5rem 1rem;background:var(--card);border:3px dashed var(--line);border-radius:var(--radius)}
+
+/* ---------- Atlas ---------- */
+.atlas-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem}
+.atlas-item{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.atlas-item .form{font-size:1.45rem;font-weight:900}
+.atlas-item.prefix{border-top:14px solid var(--pink)} .atlas-item.root{border-top:14px solid var(--mint)}
+.atlas-item.suffix{border-top:14px solid var(--lav)}
+.atlas-item .mean{font-weight:800;color:var(--pink-deep)}
+.atlas-item .ex{color:var(--muted);font-size:.95rem}
+.atlas-speak{margin-top:.6rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;
+  border:2px solid var(--mint-deep);background:var(--mint);color:var(--mint-deep);font-weight:900}
+
+/* ---------- Games ---------- */
+.game{background:var(--card);border:3px solid var(--line);border-radius:32px;padding:1.5rem;box-shadow:var(--shadow)}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:860px){.game-grid{grid-template-columns:1fr}}
+.scorebar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.scorebar span{background:var(--lemon);color:var(--lemon-deep);font-weight:900;border-radius:999px;padding:.3rem 1rem}
+.quiz-q{font-size:1.25rem;font-weight:800}
+.quiz-quote{background:var(--bg);border-radius:18px;padding:.8rem 1rem;margin:.7rem 0;border-left:8px solid var(--lav-deep)}
+.options{display:grid;gap:.6rem;margin-top:.9rem}
+.option{min-height:56px;text-align:left;padding:.7rem 1.1rem;border-radius:18px;border:3px solid var(--line);
+  background:var(--bg);color:var(--ink);font-weight:800}
+.option:hover{border-color:var(--pink-deep)}
+.option.correct{background:var(--mint);border-color:var(--mint-deep);color:var(--mint-deep)}
+.option.wrong{background:var(--pink);border-color:var(--pink-deep);color:var(--pink-deep)}
+.feedback{min-height:2.2em;font-weight:800;margin-top:.8rem}
+.builder-target{font-size:1.2rem;font-weight:800}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem;min-height:64px;align-items:center;background:var(--bg);
+  border:3px dashed var(--line);border-radius:20px;padding:.7rem;margin:.8rem 0}
+.slot{background:var(--lemon);color:var(--lemon-deep);font-weight:900;border-radius:14px;padding:.5rem 1rem;font-size:1.15rem}
+.slot.placeholder{background:transparent;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0}
+.chip{min-height:54px;padding:.55rem 1.15rem;border-radius:999px;border:3px solid var(--mint-deep);
+  background:var(--mint);color:var(--mint-deep);font-weight:900;font-size:1.1rem}
+.chip:disabled{opacity:.35;cursor:default}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:14px;height:14px;border-radius:50%;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(560deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* ---------- Account / rewards ---------- */
+.account-panel{background:var(--card);border:3px solid var(--line);border-radius:28px;
+  padding:1.2rem 1.3rem;box-shadow:var(--shadow);margin-top:1rem}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:820px){.account-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:.35rem;font-weight:800;margin:.6rem 0}
+.field input{min-height:52px;border:3px solid var(--line);border-radius:16px;padding:.6rem .9rem;
+  font:inherit;background:var(--bg);color:var(--ink)}
+.account-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.account-note{color:var(--muted);font-size:.95rem}
+.account-msg{font-weight:900;min-height:1.6em}
+.progress-track{height:22px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.progress-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--pink) 0 26px,var(--mint) 26px 52px,var(--sky) 52px 78px,var(--lemon) 78px 104px);transition:width .5s}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.dash-card{border:3px solid var(--line);border-radius:20px;padding:.8rem;background:var(--bg);text-align:center}
+.dash-card b{display:block;font-size:1.7rem;color:var(--pink-deep)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin:.8rem 0}
+.badge{border:3px dashed var(--line);border-radius:18px;padding:.7rem;text-align:center;color:var(--muted);background:var(--bg)}
+.badge.unlocked{border-style:solid;border-color:var(--lemon-deep);background:var(--lemon);color:var(--lemon-deep);font-weight:900}
+.reward-table{width:100%;border-collapse:collapse;margin:.8rem 0}
+.reward-table th,.reward-table td{border:2px solid var(--line);padding:.55rem .7rem;text-align:left}
+.reward-table th{background:var(--pink);color:var(--pink-deep)}
+.activity-list{max-height:260px;overflow:auto;border:2px solid var(--line);border-radius:16px;padding:.6rem 1rem;background:var(--bg)}
+.activity-list li{margin:.35rem 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:90;
+  background:var(--ink);color:#fffdf8;border-radius:999px;padding:.8rem 1.3rem;font-weight:900;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.night .toast{background:#fff3d6;color:#43304d}
+@media print{#account,.toast{display:none!important}}
+
+/* ---------- Teacher / footer ---------- */
+details{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:1rem 1.3rem;margin:.8rem 0;box-shadow:var(--shadow)}
+summary{font-weight:900;font-size:1.12rem;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details ol,details ul{margin:.4rem 0 .8rem;padding-left:1.4rem}
+footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);color:var(--muted);text-align:center}
+@media print{
+  nav.sticky,.hero-actions,.toolbar,.card-actions,.card-foot,#games,.no-print{display:none!important}
+  body{background:#fff}.card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#cards">跳到單字卡</a>
+
+<header class="hero">
+  <div class="macaron m1" aria-hidden="true"></div>
+  <div class="macaron m2" aria-hidden="true"></div>
+  <div class="macaron m3" aria-hidden="true"></div>
+  <div class="macaron m4" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">ROOT &amp; SUFFIX CAFÉ ・ 高中／高職專區</span>
+    <h1><span class="c1">馬卡龍</span>英文<span class="c2">單字</span><span class="c3">派對</span></h1>
+    <p class="subtitle">把字首、字根、字尾做成一顆顆馬卡龍：先聽一首流行歌曲、讀一句莎士比亞或經典名著，再把單字拆開來看——原來它一點都不難記。</p>
+    <div class="hero-actions">
+      <a class="btn" href="#account">登入領獎勵</a>
+      <a class="btn" href="#cards">開始吃單字</a>
+      <button class="btn secondary" id="dailyBtn" type="button">今日馬卡龍</button>
+      <a class="btn mint" href="#games">玩小遊戲</a>
+      <a class="btn lav" href="#atlas">查字根圖鑑</a>
+    </div>
+    <div class="stats" aria-label="網站內容統計">
+      <span class="stat">精選單字卡 <b id="statWords">100</b> 張</span>
+      <span class="stat">流行／經典歌曲 <b id="statSongs">40</b> 張</span>
+      <span class="stat">莎士比亞 <b id="statShake">40</b> 張</span>
+      <span class="stat">經典名著 <b id="statClassic">20</b> 張</span>
+      <span class="stat">字首／字根／字尾 <b id="statAtlas">128</b> 個</span>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky" aria-label="主要導覽">
+  <div class="wrap">
+    <a href="#account">登入／獎勵</a>
+    <a href="#cards">單字卡</a>
+    <a href="#atlas">詞素圖鑑</a>
+    <a href="#games">小遊戲</a>
+    <a href="#teacher">老師專區</a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="hideBtn" type="button" aria-pressed="false">遮住答案</button>
+    <button class="icon-btn" id="fontBtn" type="button" aria-pressed="false">大字體</button>
+    <button class="icon-btn" id="nightBtn" type="button" aria-pressed="false">夜間馬卡龍</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="account" aria-labelledby="accountTitle">
+    <h2 id="accountTitle">登入與馬卡龍獎勵<span class="dot">.</span></h2>
+    <p class="lead">登入後，每一次學習都會被記錄：學會單字、聽發音、答對題目、拼字成功，都能賺馬卡龍幣、升級與解鎖徽章。答錯不扣幣、不用怕。</p>
+    <div class="account-panel">
+      <div id="authBox">
+        <div class="account-grid">
+          <div>
+            <h3>學生登入／註冊</h3>
+            <p class="account-note">第一次使用請先註冊：帳號可用暱稱或座號（例如「小明」或「三年二班05」），密碼至少 4 個字元。不要用真實姓名全名與常用密碼。</p>
+            <label class="field">帳號
+              <input id="authName" type="text" autocomplete="username" maxlength="24" placeholder="例如：小明、座號05">
+            </label>
+            <label class="field">密碼
+              <input id="authPass" type="password" autocomplete="current-password" maxlength="64" placeholder="至少 4 個字元">
+            </label>
+            <div class="account-actions">
+              <button class="btn" id="loginBtn" type="button">登入</button>
+              <button class="btn mint" id="registerBtn" type="button">註冊新帳號</button>
+            </div>
+            <p class="account-msg" id="authMsg" aria-live="polite"></p>
+          </div>
+          <div>
+            <h3>獎勵規則（先講清楚）</h3>
+            <table class="reward-table">
+              <thead><tr><th>學習行動</th><th>獎勵</th></tr></thead>
+              <tbody>
+                <tr><td>每日登入（每天一次）</td><td>+5 幣</td></tr>
+                <tr><td>聽單字發音（每字第一次）</td><td>+2 幣</td></tr>
+                <tr><td>唸例句（每字第一次）</td><td>+3 幣</td></tr>
+                <tr><td>標記「已學會」（每字一次）</td><td>+10 幣</td></tr>
+                <tr><td>拆解猜意思答對（每字第一次）</td><td>+20 幣</td></tr>
+                <tr><td>拆解猜意思再次答對</td><td>+2 幣</td></tr>
+                <tr><td>拼字工坊完成（每字第一次）</td><td>+30 幣</td></tr>
+                <tr><td>答錯</td><td>不扣幣</td></tr>
+              </tbody>
+            </table>
+            <p class="account-note">帳號、進度與成績只存在這台裝置的瀏覽器，不上傳雲端、不蒐集學生資料。換裝置前請先匯出成績備份。</p>
+          </div>
+        </div>
+      </div>
+      <div id="dashBox" style="display:none">
+        <h3 id="dashHello">歡迎回來</h3>
+        <p class="account-note" id="dashLevel"></p>
+        <div class="progress-track" aria-label="等級進度"><div class="progress-fill" id="levelFill"></div></div>
+        <div class="dash-grid">
+          <div class="dash-card">馬卡龍幣<b id="dashPoints">0</b></div>
+          <div class="dash-card">已學會單字<b id="dashLearned">0 / 100</b></div>
+          <div class="dash-card">我的收藏<b id="dashFav">0</b></div>
+          <div class="dash-card">猜意思正確率<b id="dashQuiz">—</b></div>
+          <div class="dash-card">拼字完成<b id="dashBuilder">0</b></div>
+          <div class="dash-card">已解鎖徽章<b id="dashBadges">0</b></div>
+        </div>
+        <h3>徽章牆</h3>
+        <div class="badge-grid" id="badgeGrid"></div>
+        <h3>學習與成績紀錄</h3>
+        <ul class="activity-list" id="activityList"></ul>
+        <div class="account-actions">
+          <button class="btn secondary" id="exportCsvBtn" type="button">匯出成績 CSV</button>
+          <button class="btn secondary" id="exportJsonBtn" type="button">匯出進度備份</button>
+          <button class="btn lav" id="logoutBtn" type="button">登出</button>
+          <button class="btn secondary" id="resetBtn" type="button">重置我的進度</button>
+        </div>
+        <p class="account-msg" id="dashMsg" aria-live="polite"></p>
+      </div>
+      <details>
+        <summary>老師查看：這台裝置的帳號總覽</summary>
+        <p class="account-note">共用 iPad／電腦時，老師可在此查看每位學生的進度摘要（不顯示密碼）。</p>
+        <div id="teacherOverview"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="cards" aria-labelledby="cardsTitle">
+    <h2 id="cardsTitle">單字卡甜點櫃<span class="dot">.</span></h2>
+    <p class="lead">每一張卡都有一句真實出處：歌曲卡附 YouTube 連結，莎士比亞卡附劇名，經典名著卡附書名與作者；每張都有音標、聽單字發音與唸例句。先看例句猜意思，再看拆解驗證——猜錯也沒關係，這裡不扣分。</p>
+    <div class="toolbar">
+      <label class="search">
+        <span aria-hidden="true">搜尋</span>
+        <input id="searchInput" type="search" placeholder="輸入單字、中文、字根或歌名，例如 mort、黑暗、Beatles" aria-label="搜尋單字卡">
+      </label>
+      <button class="pill" id="shuffleBtn" type="button">洗牌</button>
+    </div>
+    <div class="pills" id="filterPills" role="group" aria-label="篩選單字卡">
+      <button class="pill active" type="button" data-filter="all">全部</button>
+      <button class="pill" type="button" data-filter="song">流行歌曲</button>
+      <button class="pill" type="button" data-filter="shakespeare">莎士比亞</button>
+      <button class="pill" type="button" data-filter="classic">經典名著</button>
+      <button class="pill" type="button" data-filter="prefix">有字首</button>
+      <button class="pill" type="button" data-filter="root">有字根</button>
+      <button class="pill" type="button" data-filter="suffix">有字尾</button>
+      <button class="pill" type="button" data-filter="fav">我的收藏</button>
+    </div>
+    <p class="result-note" id="resultNote" aria-live="polite"></p>
+    <div class="grid" id="cardGrid"></div>
+    <div class="empty" id="emptyBox">
+      <p><strong>這一格甜點櫃是空的。</strong></p>
+      <p>換個關鍵字，或按「全部」看看其他馬卡龍。</p>
+    </div>
+  </section>
+
+  <section id="atlas" aria-labelledby="atlasTitle">
+    <h2 id="atlasTitle">字首・字根・字尾圖鑑<span class="dot">.</span></h2>
+    <p class="lead">這裡收錄高中、高職最核心的詞素。考試遇到生字時，先找熟悉的零件：字首看方向、字根看核心意思、字尾看詞性，常常就能猜出八成。</p>
+    <div class="toolbar">
+      <label class="search">
+        <span aria-hidden="true">搜尋</span>
+        <input id="atlasSearch" type="search" placeholder="輸入詞素、中文或例字，例如 port、攜帶、transport" aria-label="搜尋詞素圖鑑">
+      </label>
+    </div>
+    <div class="atlas-tabs" id="atlasTabs" role="group" aria-label="詞素分類">
+      <button class="pill active" type="button" data-atlas="all">全部</button>
+      <button class="pill" type="button" data-atlas="prefix">字首 Prefix</button>
+      <button class="pill" type="button" data-atlas="root">字根 Root</button>
+      <button class="pill" type="button" data-atlas="suffix">字尾 Suffix</button>
+    </div>
+    <p class="result-note" id="atlasNote" aria-live="polite"></p>
+    <div class="atlas-grid" id="atlasGrid"></div>
+  </section>
+
+  <section id="games" aria-labelledby="gamesTitle">
+    <h2 id="gamesTitle">無壓力小遊戲<span class="dot">.</span></h2>
+    <p class="lead">答錯不扣幣，只會多一顆提示馬卡龍。登入後答對與拼字成功都能賺馬卡龍幣，成績會自動記錄。</p>
+    <div class="game-grid">
+      <div class="game" aria-labelledby="quizTitle">
+        <h3 id="quizTitle">遊戲一：拆解猜意思</h3>
+        <div class="scorebar">
+          <span>得分 <b id="quizScore">0</b></span>
+          <span>連續答對 <b id="quizStreak">0</b></span>
+          <span>已答 <b id="quizCount">0</b> 題</span>
+        </div>
+        <p class="quiz-q" id="quizQuestion"></p>
+        <div class="quiz-quote" id="quizQuote"></div>
+        <div class="options" id="quizOptions"></div>
+        <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="btn" id="quizNext" type="button" style="display:none">下一題</button>
+      </div>
+
+      <div class="game" aria-labelledby="builderTitle">
+        <h3 id="builderTitle">遊戲二：馬卡龍拼字工坊</h3>
+        <div class="scorebar">
+          <span>完成 <b id="builderDone">0</b> 個單字</span>
+        </div>
+        <p class="builder-target" id="builderTarget"></p>
+        <div class="slots" id="builderSlots" aria-live="polite"></div>
+        <div class="chips" id="builderChips"></div>
+        <p class="feedback" id="builderFeedback" aria-live="polite"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem">
+          <button class="btn secondary" id="builderReset" type="button">重拼一次</button>
+          <button class="btn mint" id="builderNext" type="button" style="display:none">下一個單字</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teacher" aria-labelledby="teacherTitle">
+    <h2 id="teacherTitle">老師專區<span class="dot">.</span></h2>
+    <p class="lead">給課堂投影、iPad 觸控與回家自學的建議用法。</p>
+    <details>
+      <summary>40 分鐘課堂流程（可直接照用）</summary>
+      <ol>
+        <li><strong>暖身（5 分鐘）</strong>：點一張歌曲卡的 YouTube 連結，播放副歌片段，請學生聽出目標單字。</li>
+        <li><strong>拆解（10 分鐘）</strong>：投影單字卡，逐塊唸字首／字根／字尾，請學生先猜中文，再揭曉。</li>
+        <li><strong>家族擴展（10 分鐘）</strong>：看卡片下方的「單字家族」，請學生用同一個字根再想一個字。</li>
+        <li><strong>莎士比亞對照（8 分鐘）</strong>：換一張莎士比亞卡，比較歌詞口語與戲劇台詞的語氣。</li>
+        <li><strong>遊戲收尾（7 分鐘）</strong>：全班一起玩「拆解猜意思」或「拼字工坊」，答錯不扣幣，答對賺馬卡龍幣。</li>
+        <li><strong>登入記錄</strong>：學生用暱稱或座號註冊／登入後，進度、成績、馬卡龍幣與徽章會存在該裝置；老師可在「登入與馬卡龍獎勵」下方查看帳號總覽，或請學生匯出成績 CSV。</li>
+      </ol>
+    </details>
+    <details>
+      <summary>出處與版權說明</summary>
+      <ul>
+        <li>莎士比亞與多數經典名著為公共領域文本，名句可自由引用；《夏綠蒂的網》僅節錄一句短句作教學例句。本站中文為教學意譯。</li>
+        <li>歌曲僅節錄一句短歌詞作教學例句，並標示歌名與演唱者，完整聆聽請點 YouTube 連結。</li>
+        <li>《Amazing Grace》歌詞由 John Newton 於 1779 年發表，屬公共領域；連結版本為 Andrea Bocelli 與 Alison Krauss 合唱。</li>
+        <li>若要印製成講義大量散布，建議再次確認學校對歌詞節錄的規範。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>如何擴充成「全部詞素」資料庫</summary>
+      <ul>
+        <li>英文詞素總數達數千個，本站先收錄高中、高職核心詞素與 100 張有出處的精選卡（流行歌曲 40、莎士比亞 40、經典名著 20）。</li>
+        <li>新增單字時，沿用同一資料格式：單字、音標、詞性、中文、拆解、例句、出處、記憶法、家族字。</li>
+        <li>建議分級擴充：高一常用字首字尾 → 學測／統測高頻字根 → 學術字彙（AWL）詞素。</li>
+      </ul>
+    </details>
+    <p class="no-print" style="margin-top:1rem">
+      <button class="btn secondary" type="button" onclick="window.print()">列印單字卡講義</button>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>馬卡龍英文單字派對</strong>｜字首・字根・字尾 × 經典歌曲 × 莎士比亞</p>
+    <p>作者：紅焰教學｜來源：流行歌曲・莎士比亞・經典名著｜對象：高中、高職學生｜登入帳號、進度、成績與獎勵只存在這台裝置，不上傳雲端、不蒐集學生資料。</p>
+  </div>
+</footer>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ================= 精選單字卡資料 =================
+   type: song / shakespeare；parts: [零件, 中文, prefix|root|suffix|compound] */
+const WORDS = [
+{word:"rewrite",ipa:"/ˌriːˈraɪt/",pos:"v.",zh:"重寫；改寫",type:"song",tags:["prefix","root"],
+ parts:[["re-","再次","prefix"],["write","寫","root"]],
+ quote:"What if we <mark>rewrite</mark> the stars?",trans:"如果我們能改寫星辰的安排呢？",
+ source:"《The Greatest Showman 大娛樂家》— “Rewrite the Stars”",
+ yt:"https://www.youtube.com/watch?v=gdjR2lvIfJ4",
+ tip:"re- 就像按下「重播鍵」：再做一次、再寫一次。命運寫好的劇本，也可以自己改寫。",
+ family:"redo 重做、return 返回、review 複習、replay 重播"},
+{word:"unstoppable",ipa:"/ʌnˈstɑːpəbl/",pos:"adj.",zh:"勢不可擋的；無法阻止的",type:"song",tags:["prefix","suffix"],
+ parts:[["un-","不","prefix"],["stop","停下","root"],["-able","能夠……的","suffix"]],
+ quote:"I'm <mark>unstoppable</mark> today.",trans:"今天的我，勢不可擋。",
+ source:"Sia — “Unstoppable”",
+ yt:"https://www.youtube.com/watch?v=cxjvTXo9WWM",
+ tip:"同首歌還有 invincible：in-（不）＋ vinc（征服）＋ -ible（能夠……的）＝無法被征服的。",
+ family:"unable 無法、unhappy 不快樂、readable 易讀的、comfortable 舒適的"},
+{word:"photograph",ipa:"/ˈfoʊtəɡræf/",pos:"n.",zh:"照片",type:"song",tags:["prefix","root"],
+ parts:[["photo-","光","prefix"],["graph","寫；描繪","root"]],
+ quote:"We keep this love in a <mark>photograph</mark>.",trans:"我們把這份愛，珍藏在一張照片裡。",
+ source:"Ed Sheeran — “Photograph”",
+ yt:"https://www.youtube.com/watch?v=nSDgHBxUbVQ",
+ tip:"用光來「寫」下畫面，就是照片。graph 出現在很多字裡，都是「寫、畫、記錄」。",
+ family:"autograph 親筆簽名、paragraph 段落、biography 傳記、geography 地理"},
+{word:"wonderful",ipa:"/ˈwʌndərfl/",pos:"adj.",zh:"美妙的；令人驚奇的",type:"song",tags:["suffix"],
+ parts:[["wonder","驚奇；奇蹟","root"],["-ful","充滿……的","suffix"]],
+ quote:"What a <mark>wonderful</mark> world!",trans:"多麼美妙的世界啊！",
+ source:"Louis Armstrong — “What a Wonderful World”",
+ yt:"https://www.youtube.com/watch?v=rBrd_3VMC3c&list=RDxKtDt_jqoOo&index=4",
+ tip:"-ful 是「裝滿」：充滿驚奇＝美妙。注意拼字只有一個 l，不要寫成 wonderfull。",
+ family:"beautiful 美麗的、helpful 有幫助的、careful 小心的、joyful 快樂的"},
+{word:"darkness",ipa:"/ˈdɑːrknəs/",pos:"n.",zh:"黑暗",type:"song",tags:["suffix"],
+ parts:[["dark","黑暗的","root"],["-ness","狀態（名詞）","suffix"]],
+ quote:"Hello <mark>darkness</mark>, my old friend.",trans:"你好，黑暗，我的老朋友。",
+ source:"Simon & Garfunkel — “The Sound of Silence”",
+ yt:"https://www.youtube.com/watch?v=l0q7MLPo-u8",
+ tip:"形容詞加 -ness 就變成名詞「……的狀態」：dark 黑暗的 → darkness 黑暗。",
+ family:"kindness 仁慈、happiness 快樂、weakness 弱點、brightness 明亮"},
+{word:"believer",ipa:"/bɪˈliːvər/",pos:"n.",zh:"相信的人；信徒",type:"song",tags:["suffix"],
+ parts:[["believe","相信","root"],["-er","做……的人","suffix"]],
+ quote:"You made me a <mark>believer</mark>.",trans:"你讓我成為一個相信的人。",
+ source:"Imagine Dragons — “Believer”",
+ yt:"https://www.youtube.com/watch?v=7wtfhZwyrcc",
+ tip:"動詞加 -er 常常變成「做這件事的人」。believe 去掉 e 再加 -er，就是 believer。",
+ family:"teacher 老師、singer 歌手、player 球員／玩家、leader 領導者"},
+{word:"wisdom",ipa:"/ˈwɪzdəm/",pos:"n.",zh:"智慧",type:"song",tags:["suffix"],
+ parts:[["wise","明智的","root"],["-dom","狀態；領域","suffix"]],
+ quote:"Speaking words of <mark>wisdom</mark>.",trans:"說著充滿智慧的話語。",
+ source:"The Beatles — “Let It Be”",
+ yt:"https://www.youtube.com/watch?v=CGj85pVzRJs",
+ tip:"-dom 是「……的狀態或地盤」：wise 的狀態是 wisdom，king 的地盤是 kingdom。",
+ family:"kingdom 王國、freedom 自由、boredom 無聊"},
+{word:"imagine",ipa:"/ɪˈmædʒɪn/",pos:"v.",zh:"想像",type:"song",tags:["root"],
+ parts:[["imag","影像（image 的親戚）","root"],["-ine","動詞字尾","suffix"]],
+ quote:"<mark>Imagine</mark> all the people.",trans:"想像所有的人們。",
+ source:"John Lennon — “Imagine”",
+ yt:"https://www.youtube.com/watch?v=toCb3h1iTXs",
+ tip:"先有 image（影像），在腦中把影像播出來，就是 imagine（想像）。",
+ family:"image 影像、imagination 想像力、imaginary 虛構的、imaginative 富想像力的"},
+{word:"superhero",ipa:"/ˈsuːpərhɪroʊ/",pos:"n.",zh:"超級英雄",type:"song",tags:["prefix"],
+ parts:[["super-","超越；在上","prefix"],["hero","英雄","root"]],
+ quote:"That's how a <mark>superhero</mark> learns to fly.",trans:"超級英雄就是這樣學會飛翔的。",
+ source:"The Script — “Superheroes”",
+ yt:"https://www.youtube.com/watch?v=0y7ygEDRpSo",
+ tip:"super- 是「超越一般」：比英雄更厲害的英雄。歌裡的英雄不是天生會飛，是練出來的。",
+ family:"supermarket 超市、superstar 超級巨星、supernatural 超自然的、supervise 監督"},
+{word:"memory",ipa:"/ˈmeməri/",pos:"n.",zh:"記憶；回憶（複數 memories）",type:"song",tags:["root","suffix"],
+ parts:[["memor","記得","root"],["-y","名詞字尾","suffix"]],
+ quote:"…all the <mark>memories</mark>.",trans:"……所有的回憶。",
+ source:"Maroon 5 — “Memories”",
+ yt:"https://www.youtube.com/watch?v=SlPhMPnQ58k",
+ tip:"memor 是「記得」。memory 變複數時，y 要改成 i 再加 -es：memories。",
+ family:"remember 記得、memorial 紀念的、memorize 背誦、memorable 難忘的"},
+{word:"amazing",ipa:"/əˈmeɪzɪŋ/",pos:"adj.",zh:"令人驚奇的；奇妙的",type:"song",tags:["suffix"],
+ parts:[["amaze","使驚奇","root"],["-ing","令人……的","suffix"]],
+ quote:"<mark>Amazing</mark> grace, how sweet the sound.",trans:"奇異恩典，聲音何等甜美。",
+ source:"John Newton（1779）— “Amazing Grace”，Andrea Bocelli & Alison Krauss 合唱版",
+ yt:"https://www.youtube.com/watch?v=60euxXvw5aA",
+ tip:"-ing 形容詞是「令人……的」：amazing 令人驚奇；-ed 則是「感到……的」：amazed 感到驚奇。",
+ family:"exciting 令人興奮的、surprising 令人驚訝的、boring 無聊的、interesting 有趣的"},
+{word:"firework",ipa:"/ˈfaɪərwɜːrk/",pos:"n.",zh:"煙火",type:"song",tags:["compound"],
+ parts:[["fire","火","compound"],["work","作品；運作","compound"]],
+ quote:"Baby, you're a <mark>firework</mark>.",trans:"親愛的，你就像一朵煙火。",
+ source:"Katy Perry — “Firework”（官方歌詞版）",
+ yt:"https://www.youtube.com/watch?v=vlLgvQErn6o",
+ tip:"複合字就是把兩個熟字黏起來：火＋作品＝煙火。看到長字先找裡面藏著的小字。",
+ family:"homework 功課、teamwork 團隊合作、network 網路、earthquake 地震"},
+{word:"motion",ipa:"/ˈmoʊʃn/",pos:"n.",zh:"運動；動作",type:"song",tags:["root","suffix"],
+ parts:[["mot","移動","root"],["-ion","名詞字尾","suffix"]],
+ quote:"Sending big waves into <mark>motion</mark>.",trans:"掀起滾滾大浪，讓它動起來。",
+ source:"Rachel Platten — “Fight Song”",
+ yt:"https://www.youtube.com/watch?v=xo1VInw-SKc",
+ tip:"mot／mov 都是「移動」：motion 是名詞，move 是動詞，mobile 是會移動的。",
+ family:"movement 移動、mobile 行動的、emotion 情緒、promote 促進／晉升"},
+{word:"lovely",ipa:"/ˈlʌvli/",pos:"adj.",zh:"可愛的；美好的",type:"song",tags:["suffix"],
+ parts:[["love","愛","root"],["-ly","形容詞字尾（此處）","suffix"]],
+ quote:"Such a <mark>lovely</mark> place.",trans:"多麼可愛的地方。",
+ source:"Eagles — “Hotel California”",
+ yt:"https://www.youtube.com/watch?v=dLl4PZtxia8",
+ tip:"陷阱題：-ly 不一定是副詞！lovely、friendly、lonely 都是形容詞。",
+ family:"friendly 友善的、lonely 孤單的、costly 昂貴的、daily 每日的"},
+{word:"mortal",ipa:"/ˈmɔːrtl/",pos:"adj.／n.",zh:"會死的；凡人",type:"shakespeare",tags:["root","suffix"],
+ parts:[["mort","死","root"],["-al","形容詞字尾","suffix"]],
+ quote:"Lord, what fools these <mark>mortals</mark> be!",trans:"天啊，這些凡人真傻！",
+ source:"莎士比亞《仲夏夜之夢》A Midsummer Night's Dream，精靈 Puck 的台詞",
+ tip:"mort 是「死」：會死的生物就是凡人。加上 in-（不）就是 immortal 不死的。",
+ family:"immortal 不朽的、mortality 死亡率、mortal danger 致命危險"},
+{word:"brevity",ipa:"/ˈbrevəti/",pos:"n.",zh:"簡潔；短暫",type:"shakespeare",tags:["root","suffix"],
+ parts:[["brev","短","root"],["-ity","性質（名詞）","suffix"]],
+ quote:"<mark>Brevity</mark> is the soul of wit.",trans:"簡潔是機智的靈魂。",
+ source:"莎士比亞《哈姆雷特》Hamlet，Polonius 的台詞",
+ tip:"brev 是「短」：brief 簡短的、abbreviate 縮寫，都是同一個家族。",
+ family:"brief 簡短的、abbreviation 縮寫、briefly 簡要地"},
+{word:"conscience",ipa:"/ˈkɑːnʃəns/",pos:"n.",zh:"良心",type:"shakespeare",tags:["prefix","root","suffix"],
+ parts:[["con-","一起","prefix"],["sci","知道","root"],["-ence","名詞字尾","suffix"]],
+ quote:"<mark>Conscience</mark> does make cowards of us all.",trans:"良心使我們全都成了懦夫。",
+ source:"莎士比亞《哈姆雷特》Hamlet，哈姆雷特的獨白",
+ tip:"sci 是「知道」：science 是求知，conscience 是「自己心裡知道對錯」的聲音。",
+ family:"science 科學、conscious 有意識的、unconscious 無意識的"},
+{word:"infinite",ipa:"/ˈɪnfɪnət/",pos:"adj.",zh:"無限的",type:"shakespeare",tags:["prefix","root"],
+ parts:[["in-","不","prefix"],["fin","結束","root"],["-ite","形容詞字尾","suffix"]],
+ quote:"How <mark>infinite</mark> in faculties!",trans:"他的才能何等無窮！",
+ source:"莎士比亞《哈姆雷特》Hamlet，哈姆雷特讚嘆人類的獨白",
+ tip:"fin 是「結束」：finish 結束、final 最後的；沒有結束，就是 infinite 無限。",
+ family:"finish 完成、final 最終的、define 下定義、indefinite 不明確的"},
+{word:"greatness",ipa:"/ˈɡreɪtnəs/",pos:"n.",zh:"偉大",type:"shakespeare",tags:["suffix"],
+ parts:[["great","偉大的","root"],["-ness","狀態（名詞）","suffix"]],
+ quote:"Some are born great, some achieve <mark>greatness</mark>.",trans:"有人生而偉大，有人成就偉大。",
+ source:"莎士比亞《第十二夜》Twelfth Night，Malvolio 讀到的信",
+ tip:"和 darkness 同一招：形容詞加 -ness 變名詞。偉大也可以是「成就」出來的。",
+ family:"darkness 黑暗、kindness 仁慈、happiness 快樂"},
+{word:"foolish",ipa:"/ˈfuːlɪʃ/",pos:"adj.",zh:"愚蠢的",type:"shakespeare",tags:["suffix"],
+ parts:[["fool","傻瓜","root"],["-ish","帶有……性質的","suffix"]],
+ quote:"Better a witty fool than a <mark>foolish</mark> wit.",trans:"做個機智的傻瓜，勝過做個愚蠢的聰明人。",
+ source:"莎士比亞《第十二夜》Twelfth Night，小丑 Feste 的台詞",
+ tip:"-ish 是「有點……、帶著……味」：childish 幼稚的、selfish 自私的，常帶一點貶意。",
+ family:"childish 幼稚的、selfish 自私的、bookish 書呆子氣的、reddish 帶紅色的"},
+{word:"uneasy",ipa:"/ʌnˈiːzi/",pos:"adj.",zh:"不安的；不自在的",type:"shakespeare",tags:["prefix"],
+ parts:[["un-","不","prefix"],["easy","安穩的；容易的","root"]],
+ quote:"<mark>Uneasy</mark> lies the head that wears a crown.",trans:"戴著王冠的頭，難以安眠。",
+ source:"莎士比亞《亨利四世・下篇》Henry IV, Part 2，亨利四世的台詞",
+ tip:"un- 有兩種工作：「不」（uneasy 不安）與「反向動作」（unlock 解鎖）。看後面接什麼來判斷。",
+ family:"unhappy 不快樂、unfair 不公平、unlock 解鎖、undress 脫衣"},
+{word:"discontent",ipa:"/ˌdɪskənˈtent/",pos:"n.",zh:"不滿；不滿足",type:"shakespeare",tags:["prefix"],
+ parts:[["dis-","不；分開","prefix"],["content","滿足的","root"]],
+ quote:"Now is the winter of our <mark>discontent</mark>.",trans:"如今是我們不滿的寒冬。",
+ source:"莎士比亞《理查三世》Richard III，開場獨白",
+ tip:"注意 content 有兩個身分：當形容詞「滿足的」重音在後；當名詞「內容」重音在前。",
+ family:"disagree 不同意、disappear 消失、dislike 不喜歡、disconnect 斷開"},
+{word:"adversity",ipa:"/ədˈvɜːrsəti/",pos:"n.",zh:"逆境；困境",type:"shakespeare",tags:["prefix","root","suffix"],
+ parts:[["ad-","朝向","prefix"],["vert","轉","root"],["-ity","性質（名詞）","suffix"]],
+ quote:"Sweet are the uses of <mark>adversity</mark>.",trans:"逆境自有其甜美的用途。",
+ source:"莎士比亞《皆大歡喜》As You Like It，流亡公爵的台詞",
+ tip:"vert 是「轉」：事情轉向不利，就是逆境；convert 轉換、reverse 逆轉也是它。",
+ family:"convert 轉換、reverse 逆轉、introvert 內向者、extrovert 外向者"},
+{word:"prologue",ipa:"/ˈproʊlɔːɡ/",pos:"n.",zh:"序幕；開場白",type:"shakespeare",tags:["prefix","root"],
+ parts:[["pro-","在前","prefix"],["log","話語","root"]],
+ quote:"What's past is <mark>prologue</mark>.",trans:"過去的一切，都是序幕。",
+ source:"莎士比亞《暴風雨》The Tempest，Antonio 的台詞",
+ tip:"log 是「話語、學問」：放在故事前面的話是 prologue；兩個人對話是 dialogue。",
+ family:"dialogue 對話、monologue 獨白、logic 邏輯、biology 生物學"},
+{word:"kingdom",ipa:"/ˈkɪŋdəm/",pos:"n.",zh:"王國",type:"shakespeare",tags:["suffix"],
+ parts:[["king","國王","root"],["-dom","領域；狀態","suffix"]],
+ quote:"A horse! a horse! my <mark>kingdom</mark> for a horse!",trans:"一匹馬！一匹馬！我願以王國換一匹馬！",
+ source:"莎士比亞《理查三世》Richard III，戰場上的吶喊",
+ tip:"和 wisdom 同家族：king 的地盤是 kingdom。危急時刻，王國也比不上一匹馬。",
+ family:"wisdom 智慧、freedom 自由、boredom 無聊"},
+{word:"constant",ipa:"/ˈkɑːnstənt/",pos:"adj.",zh:"堅定不移的；持續的",type:"shakespeare",tags:["prefix","root","suffix"],
+ parts:[["con-","一起；完全","prefix"],["sta","站立","root"],["-ant","形容詞字尾","suffix"]],
+ quote:"I am <mark>constant</mark> as the northern star.",trans:"我如北極星般堅定不移。",
+ source:"莎士比亞《凱撒大帝》Julius Caesar，凱撒的台詞",
+ tip:"sta 是「站」：站得穩穩不動，就是 constant。station 車站也是「站」的地方。",
+ family:"station 車站、instant 立即的、distance 距離、stable 穩定的"},
+{word:"borrower",ipa:"/ˈbɑːroʊər/",pos:"n.",zh:"借款人",type:"shakespeare",tags:["suffix"],
+ parts:[["borrow","借入","root"],["-er","做……的人","suffix"]],
+ quote:"Neither a <mark>borrower</mark> nor a lender be.",trans:"不要借錢，也不要放貸。",
+ source:"莎士比亞《哈姆雷特》Hamlet，Polonius 給兒子的忠告",
+ tip:"同一句裡藏著兩個 -er：borrower 借錢的人、lender 放貸的人。句尾 be 是古英文語序。",
+ family:"lender 放貸者、teacher 老師、singer 歌手、leader 領導者"},
+{word:"protest",ipa:"/prəˈtest/",pos:"v.",zh:"抗議；申辯",type:"shakespeare",tags:["prefix","root"],
+ parts:[["pro-","向前；公開","prefix"],["test","見證","root"]],
+ quote:"The lady doth <mark>protest</mark> too much, methinks.",trans:"我覺得，那位女士申辯得太過了。",
+ source:"莎士比亞《哈姆雷特》Hamlet，哈姆雷特的評語",
+ tip:"test 是「見證」：公開站出來作證、表態，就是 protest。doth＝does，methinks＝我認為。",
+ family:"testify 作證、contest 競賽／爭辯、testimony 證詞"},
+{word:"madness",ipa:"/ˈmædnəs/",pos:"n.",zh:"瘋狂",type:"shakespeare",tags:["suffix"],
+ parts:[["mad","瘋狂的","root"],["-ness","狀態（名詞）","suffix"]],
+ quote:"Though this be <mark>madness</mark>, yet there is method in't.",trans:"這看似瘋狂，卻自有條理。",
+ source:"莎士比亞《哈姆雷特》Hamlet，Polonius 的評語",
+ tip:"同句的 method 來自 meta（之後）＋ hod（道路）：照著路走的方法。in't 是 in it 的古縮寫。",
+ family:"darkness 黑暗、greatness 偉大、kindness 仁慈"},
+{word:"ignorance",ipa:"/ˈɪɡnərəns/",pos:"n.",zh:"無知",type:"shakespeare",tags:["prefix","root","suffix"],
+ parts:[["in-","不","prefix"],["gnor","知道","root"],["-ance","名詞字尾","suffix"]],
+ quote:"<mark>Ignorance</mark> is the curse of God; knowledge is the wing wherewith we fly to heaven.",
+ trans:"無知是上帝的詛咒；知識是我們飛向天堂的翅膀。",
+ source:"莎士比亞《亨利六世・中篇》Henry VI, Part 2",
+ tip:"gnor 是「知道」：不知道就是 ignorance；ignore 是「裝作不知道、不理會」。",
+ family:"ignore 忽視、ignorant 無知的、recognize 認出、cognition 認知"},
+{word:"suspicion",ipa:"/səˈspɪʃn/",pos:"n.",zh:"猜疑；懷疑",type:"shakespeare",tags:["prefix","root","suffix"],
+ parts:[["sub-","在下","prefix"],["spec","看","root"],["-ion","名詞字尾","suffix"]],
+ quote:"<mark>Suspicion</mark> always haunts the guilty mind.",trans:"猜疑總是糾纏著有罪的心。",
+ source:"莎士比亞《亨利六世・下篇》Henry VI, Part 3",
+ tip:"spec 是「看」：在底下偷偷看、暗中打量，就是 suspicion。inspect 檢查、respect 敬重也是它。",
+ family:"suspect 懷疑、inspect 檢查、respect 尊敬、spectator 觀眾"},
+{word:"dangerous",ipa:"/ˈdeɪndʒərəs/",pos:"adj.",zh:"危險的",type:"shakespeare",tags:["suffix"],
+ parts:[["danger","危險","root"],["-ous","充滿……的","suffix"]],
+ quote:"Defer no time, delays have <mark>dangerous</mark> ends.",trans:"莫拖延，拖延往往有危險的結局。",
+ source:"莎士比亞《亨利六世・上篇》Henry VI, Part 1",
+ tip:"-ous 是「充滿……的」。同句 defer 也可拆：de-（往後）＋ fer（攜帶）＝把事情往後帶＝延期。",
+ family:"famous 有名的、nervous 緊張的、courageous 勇敢的、poisonous 有毒的"},
+{word:"question",ipa:"/ˈkwestʃən/",pos:"n.",zh:"問題；疑問",type:"shakespeare",tags:["root","suffix"],
+ parts:[["quaest","尋求","root"],["-ion","名詞字尾","suffix"]],
+ quote:"To be, or not to be, that is the <mark>question</mark>.",trans:"生存還是毀滅，這是個問題。",
+ source:"莎士比亞《哈姆雷特》Hamlet，哈姆雷特的獨白",
+ tip:"quaest 是「尋求」：心裡尋求答案，就是 question。quest 探尋也是同家族。",
+ family:"quest 探尋、request 請求、questionnaire 問卷"},
+{word:"player",ipa:"/ˈpleɪər/",pos:"n.",zh:"演員；玩家；球員",type:"shakespeare",tags:["suffix"],
+ parts:[["play","扮演；玩","root"],["-er","做……的人","suffix"]],
+ quote:"All the world's a stage, and all the men and women merely <mark>players</mark>.",
+ trans:"全世界是一個舞台，所有的男男女女不過是演員。",
+ source:"莎士比亞《皆大歡喜》As You Like It，Jaques 的台詞",
+ tip:"play 在劇場是「扮演」，play 加 -er 就是演員；同一招也變出球員與玩家。",
+ family:"teacher 老師、singer 歌手、leader 領導者、believer 相信的人"},
+{word:"name",ipa:"/neɪm/",pos:"n.",zh:"名字；名聲",type:"shakespeare",tags:["root"],
+ parts:[["nomen","名字（拉丁親戚）","root"]],
+ quote:"What's in a <mark>name</mark>? That which we call a rose by any other name would smell as sweet.",
+ trans:"名字有什麼關係？我們稱為玫瑰的，換個名字還是一樣芬芳。",
+ source:"莎士比亞《羅密歐與茱麗葉》Romeo and Juliet，茱麗葉的台詞",
+ tip:"name 的拉丁親戚 nomen 藏在很多字裡：nominate 提名、noun 名詞。",
+ family:"nominate 提名、noun 名詞、anonymous 匿名的、nickname 綽號"},
+{word:"valiant",ipa:"/ˈvæliənt/",pos:"adj.",zh:"勇敢的；英勇的",type:"shakespeare",tags:["root","suffix"],
+ parts:[["val","強壯；有價值","root"],["-ant","形容詞字尾","suffix"]],
+ quote:"Cowards die many times before their deaths; the <mark>valiant</mark> never taste of death but once.",
+ trans:"懦夫在真正死前已死過多次；勇士一生只嚐一次死亡。",
+ source:"莎士比亞《凱撒大帝》Julius Caesar，凱撒的台詞",
+ tip:"val 是「強壯、有價值」：value 價值、valid 有效、valiant 勇敢，都是它。",
+ family:"value 價值、valid 有效的、valor 勇氣、evaluate 評估"},
+{word:"fault",ipa:"/fɔːlt/",pos:"n.",zh:"過錯；缺點；故障",type:"shakespeare",tags:["root"],
+ parts:[["fall","欺騙；失足（拉丁 fallere）","root"]],
+ quote:"The <mark>fault</mark>, dear Brutus, is not in our stars, but in ourselves.",
+ trans:"親愛的布魯圖斯，過錯不在星辰，而在我們自己。",
+ source:"莎士比亞《凱撒大帝》Julius Caesar，Cassius 的台詞",
+ tip:"fault 和 fall 是親戚：失足跌倒，就是犯錯。false 錯誤的也來自同一個根。",
+ family:"false 錯誤的、fail 失敗、failure 失敗、default 違約／預設"},
+{word:"true",ipa:"/truː/",pos:"adj.",zh:"真實的；忠實的",type:"shakespeare",tags:["root"],
+ parts:[["true","真；堅定","root"]],
+ quote:"This above all: to thine own self be <mark>true</mark>.",trans:"最重要的是：忠於你自己。",
+ source:"莎士比亞《哈姆雷特》Hamlet，Polonius 給兒子的忠告",
+ tip:"thine 是古英文的「你的」。true 加 -th 就是 truth 真理，莎士比亞另一句名言也用到。",
+ family:"truth 真理、truly 真正地、trust 信任、truce 休戰"},
+{word:"mind",ipa:"/maɪnd/",pos:"n.",zh:"心智；想法",type:"shakespeare",tags:["root"],
+ parts:[["mind","心智；記憶","root"]],
+ quote:"Love looks not with the eyes, but with the <mark>mind</mark>.",trans:"愛不是用眼睛看，而是用心去看。",
+ source:"莎士比亞《仲夏夜之夢》A Midsummer Night's Dream，Helena 的台詞",
+ tip:"mind 當動詞是「介意、注意」：Mind your step. 小心腳步。remind 則是「使想起」。",
+ family:"remind 提醒、mindful 留意的、mindset 心態、never mind 沒關係"},
+{word:"course",ipa:"/kɔːrs/",pos:"n.",zh:"路線；過程；課程",type:"shakespeare",tags:["root"],
+ parts:[["curr","跑","root"],["-se","名詞字尾","suffix"]],
+ quote:"The <mark>course</mark> of true love never did run smooth.",trans:"真愛之路從不平坦。",
+ source:"莎士比亞《仲夏夜之夢》A Midsummer Night's Dream，Lysander 的台詞",
+ tip:"curr 是「跑」：course 是跑的路線，current 是水流／電流，currency 是流通的貨幣。",
+ family:"current 目前的／水流、currency 貨幣、occur 發生、curriculum 課程"},
+{word:"double",ipa:"/ˈdʌbl/",pos:"adj.／v.",zh:"雙倍的；使加倍",type:"shakespeare",tags:["root","suffix"],
+ parts:[["du","二","root"],["-ple","摺疊；倍","suffix"]],
+ quote:"<mark>Double</mark>, double toil and trouble.",trans:"加倍、再加倍，辛勞與煩惱。",
+ source:"莎士比亞《馬克白》Macbeth，三位女巫的咒語",
+ tip:"du 是「二」，-ple 是「摺」：摺成兩層就是 double。triple 三倍、multiple 多倍同理。",
+ family:"triple 三倍的、multiple 多重的、duplicate 複製、duet 二重唱"},
+{word:"shadow",ipa:"/ˈʃædoʊ/",pos:"n.",zh:"影子；陰影",type:"shakespeare",tags:["root"],
+ parts:[["shadow","影子；遮蔽","root"]],
+ quote:"Life's but a walking <mark>shadow</mark>.",trans:"人生不過是一個行走的影子。",
+ source:"莎士比亞《馬克白》Macbeth，馬克白的獨白",
+ tip:"shadow 當動詞是「跟隨、遮蔽」：overshadow 使相形失色。shade 陰涼處是它的親戚。",
+ family:"shade 陰涼處、overshadow 使黯然失色、eyeshadow 眼影"},
+{word:"music",ipa:"/ˈmjuːzɪk/",pos:"n.",zh:"音樂",type:"shakespeare",tags:["root","suffix"],
+ parts:[["mus","繆思女神","root"],["-ic","與……有關的","suffix"]],
+ quote:"If <mark>music</mark> be the food of love, play on.",trans:"如果音樂是愛情的食糧，那就繼續演奏吧。",
+ source:"莎士比亞《第十二夜》Twelfth Night，Orsino 公爵的開場台詞",
+ tip:"music 來自希臘神話的繆思女神 Muse，掌管文藝；museum 博物館也是「繆思的神殿」。",
+ family:"museum 博物館、musical 音樂劇、musician 音樂家、amuse 使娛樂"},
+{word:"mercy",ipa:"/ˈmɜːrsi/",pos:"n.",zh:"仁慈；寬恕",type:"shakespeare",tags:["root","suffix"],
+ parts:[["merc","報酬；憐憫","root"],["-y","名詞字尾","suffix"]],
+ quote:"The quality of <mark>mercy</mark> is not strained.",trans:"仁慈的本質不是勉強的。",
+ source:"莎士比亞《威尼斯商人》The Merchant of Venice，Portia 的台詞",
+ tip:"merc 也出現在 merchant 商人、commerce 商業：從「報酬」延伸到「施恩、憐憫」。",
+ family:"merchant 商人、commerce 商業、merciful 仁慈的、merciless 無情的"},
+{word:"truth",ipa:"/truːθ/",pos:"n.",zh:"真理；真相",type:"shakespeare",tags:["suffix"],
+ parts:[["true","真","root"],["-th","名詞字尾","suffix"]],
+ quote:"<mark>Truth</mark> will come to light.",trans:"真相終將大白。",
+ source:"莎士比亞《威尼斯商人》The Merchant of Venice，Launcelot 的台詞",
+ tip:"形容詞加 -th 變名詞：true→truth、young→youth 青春、strong→strength 力量。",
+ family:"youth 青春、strength 力量、growth 成長、depth 深度"},
+{word:"parting",ipa:"/ˈpɑːrtɪŋ/",pos:"n.",zh:"離別；分手",type:"shakespeare",tags:["root","suffix"],
+ parts:[["part","分開；部分","root"],["-ing","名詞字尾","suffix"]],
+ quote:"<mark>Parting</mark> is such sweet sorrow.",trans:"離別是如此甜蜜的悲傷。",
+ source:"莎士比亞《羅密歐與茱麗葉》Romeo and Juliet，茱麗葉的台詞",
+ tip:"part 是「部分、分開」：depart 出發、partner 夥伴（一起分擔的人）都是它。",
+ family:"depart 出發、partner 夥伴、partial 部分的、apart 分開地"},
+{word:"remedy",ipa:"/ˈremədi/",pos:"n.",zh:"療法；解決方法",type:"shakespeare",tags:["prefix","root"],
+ parts:[["re-","回來；再次","prefix"],["med","治療","root"],["-y","名詞字尾","suffix"]],
+ quote:"Our <mark>remedies</mark> oft in ourselves do lie.",trans:"我們的解方，常常就在自己身上。",
+ source:"莎士比亞《皆大歡喜結局》All's Well That Ends Well，Helena 的台詞",
+ tip:"med 是「治療」：medicine 藥、medical 醫療的、remedy 把健康「治回來」。",
+ family:"medicine 藥、medical 醫療的、meditation 冥想、immediate 立即的"},
+{word:"honesty",ipa:"/ˈɑːnəsti/",pos:"n.",zh:"誠實",type:"shakespeare",tags:["root","suffix"],
+ parts:[["honest","誠實的","root"],["-y","名詞字尾","suffix"]],
+ quote:"No legacy is so rich as <mark>honesty</mark>.",trans:"沒有什麼遺產比誠實更富有。",
+ source:"莎士比亞《皆大歡喜結局》All's Well That Ends Well，Mariana 的台詞",
+ tip:"honest 的 h 不發音，唸作 /ˈɑːnɪst/。legacy 是「遺產」，來自 leg（派遣、遺贈）。",
+ family:"honest 誠實的、honestly 老實說、dishonest 不誠實的、legacy 遺產"},
+{word:"endure",ipa:"/ɪnˈdʊr/",pos:"v.",zh:"忍受；持續",type:"shakespeare",tags:["prefix","root"],
+ parts:[["en-","使成為","prefix"],["dur","堅硬；持久","root"]],
+ quote:"Youth's a stuff will not <mark>endure</mark>.",trans:"青春這東西，留不住的。",
+ source:"莎士比亞《第十二夜》Twelfth Night，小丑的歌",
+ tip:"dur 是「堅硬、持久」：durable 耐用的、duration 持續時間、endure 撐到底。",
+ family:"durable 耐用的、duration 期間、endurance 耐力、during 在……期間"},
+{word:"goodness",ipa:"/ˈɡʊdnəs/",pos:"n.",zh:"善良；美德",type:"shakespeare",tags:["root","suffix"],
+ parts:[["good","好的","root"],["-ness","狀態（名詞）","suffix"]],
+ quote:"Virtue is bold, and <mark>goodness</mark> never fearful.",trans:"美德是勇敢的，善良從不畏懼。",
+ source:"莎士比亞《一報還一報》Measure for Measure，公爵的台詞",
+ tip:"-ness 家族再添一員：goodness、darkness、kindness、greatness，全部是形容詞變名詞。",
+ family:"kindness 仁慈、darkness 黑暗、greatness 偉大、weakness 弱點"},
+{word:"dream",ipa:"/driːm/",pos:"n.／v.",zh:"夢；夢想",type:"shakespeare",tags:["root"],
+ parts:[["dream","夢；喜悅（古義）","root"]],
+ quote:"We are such stuff as <mark>dreams</mark> are made on.",trans:"我們是夢的材料做成的。",
+ source:"莎士比亞《暴風雨》The Tempest，Prospero 的台詞",
+ tip:"dream 的過去式 dreamed／dreamt 都可以。daydream 是白日夢，dreamer 是夢想家。",
+ family:"dreamer 夢想家、daydream 白日夢、dreamlike 夢幻般的"},
+{word:"empty",ipa:"/ˈempti/",pos:"adj.",zh:"空的；空虛的",type:"shakespeare",tags:["root","suffix"],
+ parts:[["empt","空；閒","root"],["-y","形容詞字尾","suffix"]],
+ quote:"Hell is <mark>empty</mark> and all the devils are here.",trans:"地獄空空如也，魔鬼都在這裡。",
+ source:"莎士比亞《暴風雨》The Tempest，Ariel 的台詞",
+ tip:"empty 的反義詞是 full。emptiness 是空虛，empty-handed 是空手而回。",
+ family:"emptiness 空虛、empty-handed 空手的、full 滿的"},
+{word:"brave",ipa:"/breɪv/",pos:"adj.",zh:"勇敢的；嶄新的（古義）",type:"shakespeare",tags:["root"],
+ parts:[["brav","勇敢；炫耀","root"]],
+ quote:"O <mark>brave</mark> new world, that has such people in't!",trans:"啊，美麗的新世界，裡面有這樣的人們！",
+ source:"莎士比亞《暴風雨》The Tempest，Miranda 的台詞",
+ tip:"這裡的 brave 是古義「美麗、壯觀的」，後來才變成「勇敢的」。bravery 是勇氣。",
+ family:"bravery 勇氣、bravely 勇敢地、valiant 勇敢的"},
+{word:"answer",ipa:"/ˈænsər/",pos:"n.／v.",zh:"答案；回答",type:"shakespeare",tags:["compound"],
+ parts:[["and","相對；回應（古字）","compound"],["swear","宣誓","compound"]],
+ quote:"I am not bound to please thee with my <mark>answers</mark>.",trans:"我沒有義務用我的回答來取悅你。",
+ source:"莎士比亞《威尼斯商人》The Merchant of Venice，Shylock 的台詞",
+ tip:"answer 的祖先是「回應的誓言」：and（回）＋ swear（宣誓）。注意 w 不發音。",
+ family:"question 問題、reply 回覆、respond 回應、swear 發誓"}
+,
+{word:"curiosity",ipa:"/ˌkjʊriˈɑːsəti/",pos:"n.",zh:"好奇心",type:"classic",tags:["root","suffix"],
+ parts:[["cur","關心；照顧","root"],["-osity","名詞字尾","suffix"]],
+ quote:"“<mark>Curiouser</mark> and curiouser!” cried Alice.",trans:"「越來越怪了！」愛麗絲喊道。",
+ source:"Lewis Carroll《愛麗絲夢遊仙境》Alice's Adventures in Wonderland",
+ tip:"curious 是「好奇的」，curiouser 是愛麗絲自創的比較級，文法不對卻超有畫面。cur 也出現在 cure 治癒、careful 小心。",
+ family:"curious 好奇的、cure 治癒、careful 小心的、accurate 精確的"},
+{word:"vanity",ipa:"/ˈvænəti/",pos:"n.",zh:"虛榮；空虛",type:"classic",tags:["root","suffix"],
+ parts:[["van","空","root"],["-ity","性質（名詞）","suffix"]],
+ quote:"<mark>Vanity</mark> is a weakness indeed.",trans:"虛榮確實是一種弱點。",
+ source:"Jane Austen《傲慢與偏見》Pride and Prejudice",
+ tip:"van 是「空」：vanish 消失（變空）、vain 徒勞的／虛榮的、vanity 虛榮。",
+ family:"vanish 消失、vain 徒勞的、evaporate 蒸發、weakness 弱點"},
+{word:"independent",ipa:"/ˌɪndɪˈpendənt/",pos:"adj.",zh:"獨立的；自主的",type:"classic",tags:["prefix","root","suffix"],
+ parts:[["in-","不","prefix"],["de-","向下","prefix"],["pend","懸掛","root"],["-ent","形容詞字尾","suffix"]],
+ quote:"I am a free human being with an <mark>independent</mark> will.",
+ trans:"我是一個自由的人，有獨立的意志。",
+ source:"Charlotte Brontë《簡愛》Jane Eyre，Jane 的台詞",
+ tip:"pend 是「懸掛」：depend 是掛在別人身上（依賴），independent 就是不掛在任何人身上。",
+ family:"depend 依賴、dependent 依賴的、pendulum 鐘擺、suspend 懸掛／暫停"},
+{word:"despair",ipa:"/dɪˈsper/",pos:"n.／v.",zh:"絕望",type:"classic",tags:["prefix","root"],
+ parts:[["de-","離開；失去","prefix"],["sper","希望","root"]],
+ quote:"It was the winter of <mark>despair</mark>.",trans:"那是絕望的冬天。",
+ source:"Charles Dickens《雙城記》A Tale of Two Cities，開場白",
+ tip:"sper 是「希望」：hopeful 的拉丁版。despair 是希望離開了；prosper 繁榮是希望向前。",
+ family:"prosper 繁榮、desperate 絕望的、hope 希望、hopeful 有希望的"},
+{word:"fearless",ipa:"/ˈfɪrləs/",pos:"adj.",zh:"無畏的；不怕的",type:"classic",tags:["root","suffix"],
+ parts:[["fear","害怕","root"],["-less","沒有……的","suffix"]],
+ quote:"Beware; for I am <mark>fearless</mark>, and therefore powerful.",
+ trans:"小心；因為我無所畏懼，所以強大。",
+ source:"Mary Shelley《科學怪人》Frankenstein，怪物對 Victor 的話",
+ tip:"-less 是「沒有」：fearless 沒有恐懼、homeless 沒有家、endless 沒有盡頭。",
+ family:"homeless 無家可歸的、endless 無止境的、careless 粗心的、powerful 強大的"},
+{word:"impossible",ipa:"/ɪmˈpɑːsəbl/",pos:"adj.",zh:"不可能的",type:"classic",tags:["prefix","root","suffix"],
+ parts:[["im-","不","prefix"],["poss","能夠","root"],["-ible","能夠……的","suffix"]],
+ quote:"When you have eliminated the <mark>impossible</mark>, whatever remains, however improbable, must be the truth.",
+ trans:"當你排除了不可能，剩下的無論多麼難以置信，必定是真相。",
+ source:"Arthur Conan Doyle《四簽名》The Sign of the Four，福爾摩斯的名言",
+ tip:"poss 是「能夠」：possible 可能的、power 力量。im- 是 in- 在 p 前面的變裝。",
+ family:"possible 可能的、improbable 不大可能的、power 力量、possess 擁有"},
+{word:"observe",ipa:"/əbˈzɜːrv/",pos:"v.",zh:"觀察；注意到",type:"classic",tags:["prefix","root"],
+ parts:[["ob-","朝向","prefix"],["serv","守護；留意","root"]],
+ quote:"You see, but you do not <mark>observe</mark>.",trans:"你看見了，卻沒有觀察。",
+ source:"Arthur Conan Doyle《波希米亞醜聞》A Scandal in Bohemia，福爾摩斯對華生說",
+ tip:"serv 是「守護、留意」：observe 是盯著看，preserve 是保存，conserve 是節約保護。",
+ family:"preserve 保存、conserve 節約、observation 觀察、servant 僕人"},
+{word:"strength",ipa:"/streŋθ/",pos:"n.",zh:"力量；強項",type:"classic",tags:["root","suffix"],
+ parts:[["strong","強壯的","root"],["-th","名詞字尾","suffix"]],
+ quote:"For the <mark>strength</mark> of the pack is the wolf, and the strength of the wolf is the pack.",
+ trans:"狼群的力量來自每一匹狼，每一匹狼的力量來自狼群。",
+ source:"Rudyard Kipling《叢林奇譚》The Jungle Book",
+ tip:"strong 加 -th 變 strength，母音也跟著變。length、depth、width 都是同一招。",
+ family:"length 長度、depth 深度、width 寬度、strong 強壯的"},
+{word:"youth",ipa:"/juːθ/",pos:"n.",zh:"青春；年輕人",type:"classic",tags:["root","suffix"],
+ parts:[["young","年輕的","root"],["-th","名詞字尾","suffix"]],
+ quote:"<mark>Youth</mark>! Youth! There is absolutely nothing in the world but youth!",
+ trans:"青春！青春！世界上除了青春，什麼都沒有！",
+ source:"Oscar Wilde《格雷的畫像》The Picture of Dorian Gray，Lord Henry 的台詞",
+ tip:"young 加 -th 是 youth。truth、strength、growth 都是形容詞加 -th 變名詞。",
+ family:"truth 真理、growth 成長、young 年輕的、youthful 年輕的"},
+{word:"temptation",ipa:"/tempˈteɪʃn/",pos:"n.",zh:"誘惑",type:"classic",tags:["root","suffix"],
+ parts:[["tempt","試探","root"],["-ation","名詞字尾","suffix"]],
+ quote:"The only way to get rid of a <mark>temptation</mark> is to yield to it.",
+ trans:"擺脫誘惑的唯一方法，就是向它屈服。",
+ source:"Oscar Wilde《格雷的畫像》The Picture of Dorian Gray，Lord Henry 的台詞",
+ tip:"tempt 是「試探」：attempt 嘗試、temptation 誘惑。王爾德的機智話聽聽就好，考試別照做。",
+ family:"attempt 嘗試、tempt 引誘、temperature 溫度"},
+{word:"simple",ipa:"/ˈsɪmpl/",pos:"adj.",zh:"簡單的；單純的",type:"classic",tags:["root","suffix"],
+ parts:[["sim","一","root"],["-ple","摺疊","suffix"]],
+ quote:"The truth is rarely pure and never <mark>simple</mark>.",
+ trans:"真相很少純粹，也從不簡單。",
+ source:"Oscar Wilde《不可兒戲》The Importance of Being Earnest，Algernon 的台詞",
+ tip:"sim 是「一」，-ple 是「摺」：只摺一層就是 simple；double 摺兩層，multiple 摺很多層。",
+ family:"double 雙倍的、triple 三倍的、multiple 多重的、simplify 簡化"},
+{word:"hope",ipa:"/hoʊp/",pos:"n.／v.",zh:"希望",type:"classic",tags:["root"],
+ parts:[["hope","希望；期待","root"]],
+ quote:"“<mark>Hope</mark>” is the thing with feathers.",trans:"「希望」是長著羽毛的東西。",
+ source:"Emily Dickinson 詩作 “Hope is the thing with feathers”",
+ tip:"hope 加 -ful 是 hopeful 有希望的，加 -less 是 hopeless 無望的，一字兩極。",
+ family:"hopeful 有希望的、hopeless 無望的、feather 羽毛、despair 絕望"},
+{word:"lonely",ipa:"/ˈloʊnli/",pos:"adj.",zh:"孤單的；寂寞的",type:"classic",tags:["root","suffix"],
+ parts:[["lone","單獨的","root"],["-ly","形容詞字尾（此處）","suffix"]],
+ quote:"I wandered <mark>lonely</mark> as a cloud.",trans:"我像一朵雲般孤單地漫遊。",
+ source:"William Wordsworth 詩作 “I Wandered Lonely as a Cloud”",
+ tip:"lonely 又是形容詞 -ly，和 lovely、friendly 同隊。alone 是「獨自一人」，lonely 是「感到孤單」。",
+ family:"alone 獨自的、lovely 可愛的、friendly 友善的、wander 漫遊"},
+{word:"difference",ipa:"/ˈdɪfrəns/",pos:"n.",zh:"差異；不同",type:"classic",tags:["prefix","root","suffix"],
+ parts:[["dis-","分開","prefix"],["fer","攜帶","root"],["-ence","名詞字尾","suffix"]],
+ quote:"I took the one less traveled by, and that has made all the <mark>difference</mark>.",
+ trans:"我選擇了人跡較少的那條路，而這造成了全然的不同。",
+ source:"Robert Frost 詩作 “The Road Not Taken”",
+ tip:"fer 是「攜帶」：differ 是被帶向不同方向，difference 就是差異。defer 延期也是它。",
+ family:"differ 不同、different 不同的、defer 延期、transfer 轉移"},
+{word:"imagination",ipa:"/ɪˌmædʒɪˈneɪʃn/",pos:"n.",zh:"想像力",type:"classic",tags:["root","suffix"],
+ parts:[["imag","影像","root"],["-ination","名詞字尾","suffix"]],
+ quote:"It's delightful when your <mark>imaginations</mark> come true, isn't it?",
+ trans:"想像成真時，是不是很令人愉快呢？",
+ source:"L. M. Montgomery《清秀佳人》Anne of Green Gables，安妮的台詞",
+ tip:"image 影像 → imagine 想像 → imagination 想像力，一條龍記起來。",
+ family:"image 影像、imagine 想像、imaginary 虛構的、imaginative 富想像力的"},
+{word:"courage",ipa:"/ˈkɜːrɪdʒ/",pos:"n.",zh:"勇氣",type:"classic",tags:["root","suffix"],
+ parts:[["cor","心","root"],["-age","名詞字尾","suffix"]],
+ quote:"True <mark>courage</mark> is in facing danger when you are afraid.",
+ trans:"真正的勇氣，是在害怕時仍面對危險。",
+ source:"L. Frank Baum《綠野仙蹤》The Wonderful Wizard of Oz，奧茲對獅子說",
+ tip:"cor 是「心」：courage 是心裡的力量，encourage 是給人勇氣，discourage 是打消勇氣。",
+ family:"encourage 鼓勵、discourage 使氣餒、core 核心、cordial 熱誠的"},
+{word:"friendship",ipa:"/ˈfrendʃɪp/",pos:"n.",zh:"友誼",type:"classic",tags:["root","suffix"],
+ parts:[["friend","朋友","root"],["-ship","身分；關係","suffix"]],
+ quote:"You have been my <mark>friend</mark>. That in itself is a tremendous thing.",
+ trans:"你一直是我的朋友。光是這一點，就非常了不起。",
+ source:"E. B. White《夏綠蒂的網》Charlotte's Web，夏綠蒂對威爾伯說",
+ tip:"-ship 是「身分、關係」：friendship 友誼、leadership 領導力、scholarship 獎學金。",
+ family:"leadership 領導力、scholarship 獎學金、relationship 關係、tremendous 巨大的"},
+{word:"eternity",ipa:"/ɪˈtɜːrnəti/",pos:"n.",zh:"永恆",type:"classic",tags:["root","suffix"],
+ parts:[["etern","永恆的","root"],["-ity","性質（名詞）","suffix"]],
+ quote:"Hold infinity in the palm of your hand, and <mark>eternity</mark> in an hour.",
+ trans:"把無限握在掌心，把永恆裝進一小時。",
+ source:"William Blake 詩作 “Auguries of Innocence”",
+ tip:"eternal 是永恆的，eternity 是永恆。infinity 是 in-（不）＋ fin（結束）＋ -ity。",
+ family:"eternal 永恆的、infinity 無限、infinite 無限的、palm 手掌"},
+{word:"simplify",ipa:"/ˈsɪmplɪfaɪ/",pos:"v.",zh:"簡化",type:"classic",tags:["root","suffix"],
+ parts:[["simple","簡單的","root"],["-ify","使成為","suffix"]],
+ quote:"<mark>Simplify</mark>, simplify.",trans:"簡化，再簡化。",
+ source:"Henry David Thoreau《湖濱散記》Walden",
+ tip:"-ify 是「使成為」：simplify 使簡單、beautify 使美麗、identify 使認出（識別）。",
+ family:"beautify 美化、identify 識別、classify 分類、simple 簡單的"},
+{word:"except",ipa:"/ɪkˈsept/",pos:"prep.",zh:"除了……之外",type:"classic",tags:["prefix","root"],
+ parts:[["ex-","向外","prefix"],["cept","拿；取","root"]],
+ quote:"All children, <mark>except</mark> one, grow up.",trans:"所有孩子，除了一個，都會長大。",
+ source:"J. M. Barrie《彼得潘》Peter Pan，開場白",
+ tip:"cept 是「拿」：except 是把一個拿出去（除了），accept 是拿進來（接受），concept 是概念。",
+ family:"accept 接受、concept 概念、exception 例外、capture 捕捉"}
+,
+{word:"perfect",ipa:"/ˈpɜːrfɪkt/",pos:"adj.",zh:"完美的",type:"song",tags:["prefix","root"],
+ parts:[["per-","徹底","prefix"],["fect","做；製造","root"]],
+ quote:"Darling, you look <mark>perfect</mark> tonight.",trans:"親愛的，你今晚看起來完美極了。",
+ source:"Ed Sheeran〈Perfect〉",yt:"https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+ tip:"per- 是「徹底」，fect 是「做」：做到徹底，就是 perfect。effect、factory 都是 fect 家族。",
+ family:"effect 效果、factory 工廠、perfectly 完美地、imperfection 不完美"},
+{word:"barefoot",ipa:"/ˈberfʊt/",pos:"adj.／adv.",zh:"赤腳的；赤腳地",type:"song",tags:["compound"],
+ parts:[["bare","裸露的","compound"],["foot","腳","compound"]],
+ quote:"<mark>Barefoot</mark> on the grass.",trans:"赤腳踩在草地上。",
+ source:"Ed Sheeran〈Perfect〉",yt:"https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+ tip:"bare（裸露）＋ foot（腳）＝赤腳。footprint 腳印、football 足球都是 foot 複合字。",
+ family:"footprint 腳印、football 足球、barely 幾乎不、bare 裸露的"},
+{word:"outside",ipa:"/ˌaʊtˈsaɪd/",pos:"n.／adv.",zh:"外面；在外面",type:"song",tags:["compound"],
+ parts:[["out","向外","compound"],["side","邊","compound"]],
+ quote:"Hello from the <mark>outside</mark>.",trans:"從外面向你問好。",
+ source:"Adele〈Hello〉",yt:"https://www.youtube.com/watch?v=YQHsXMglC9A",
+ tip:"out ＋ side ＝外邊。inside 裡面、beside 在旁邊，都是 side 家族。",
+ family:"inside 裡面、beside 在……旁邊、outdoor 戶外的、outstanding 傑出的"},
+{word:"forgotten",ipa:"/fərˈɡɑːtn/",pos:"adj.",zh:"被遺忘的",type:"song",tags:["prefix","root","suffix"],
+ parts:[["for-","離開；否定","prefix"],["get","得到","root"],["-en","過去分詞","suffix"]],
+ quote:"I've <mark>forgotten</mark> how it felt.",trans:"我已經忘了那是什麼感覺。",
+ source:"Adele〈Hello〉",yt:"https://www.youtube.com/watch?v=YQHsXMglC9A",
+ tip:"forget 是 for- ＋ get：把記憶「弄丟」。三態 forget–forgot–forgotten，歌詞用的是完成式。",
+ family:"forget 忘記、forgot 忘記（過去式）、forgive 原諒、forbid 禁止"},
+{word:"fighter",ipa:"/ˈfaɪtər/",pos:"n.",zh:"鬥士；戰士",type:"song",tags:["root","suffix"],
+ parts:[["fight","戰鬥","root"],["-er","做……的人","suffix"]],
+ quote:"I got the eye of the tiger, a <mark>fighter</mark>.",trans:"我有老虎的眼神，是個鬥士。",
+ source:"Katy Perry〈Roar〉",yt:"https://www.youtube.com/watch?v=CevxZvSJLk8",
+ tip:"fight 加 -er 就是 fighter。player、believer、leader 都是同一個 -er。",
+ family:"fight 戰鬥、player 演員／球員、leader 領導者、firefighter 消防員"},
+{word:"breath",ipa:"/breθ/",pos:"n.",zh:"呼吸；一口氣",type:"song",tags:["root"],
+ parts:[["breath","呼吸","root"]],
+ quote:"I used to bite my tongue and hold my <mark>breath</mark>.",
+ trans:"我以前總是咬著舌頭、屏住呼吸。",
+ source:"Katy Perry〈Roar〉",yt:"https://www.youtube.com/watch?v=CevxZvSJLk8",
+ tip:"名詞 breath 唸 /breθ/，動詞 breathe 唸 /briːð/，多一個 e、聲音也變長，考試常考。",
+ family:"breathe 呼吸（動詞）、breathless 喘不過氣的、hold one's breath 屏息"},
+{word:"dreaming",ipa:"/ˈdriːmɪŋ/",pos:"v.",zh:"夢想著；做夢中",type:"song",tags:["root","suffix"],
+ parts:[["dream","夢；夢想","root"],["-ing","進行式","suffix"]],
+ quote:"<mark>Dreaming</mark> about the things that we could be.",
+ trans:"夢想著我們能成為的樣子。",
+ source:"OneRepublic〈Counting Stars〉",yt:"https://www.youtube.com/watch?v=hT_nvWreIhg",
+ tip:"dream 直接加 -ing。莎士比亞的 dream、這首歌的 dreaming，同一個字跨越四百年。",
+ family:"dream 夢、dreamer 夢想家、daydream 白日夢"},
+{word:"losing",ipa:"/ˈluːzɪŋ/",pos:"v.",zh:"失去中；輸掉中",type:"song",tags:["root","suffix"],
+ parts:[["lose","失去","root"],["-ing","進行式","suffix"]],
+ quote:"Lately, I've been <mark>losing</mark> sleep.",trans:"最近我一直睡不好。",
+ source:"OneRepublic〈Counting Stars〉",yt:"https://www.youtube.com/watch?v=hT_nvWreIhg",
+ tip:"lose 去掉 e 再加 -ing 變 losing。dance→dancing、make→making 都是去 e 加 -ing。",
+ family:"lose 失去、loser 輸家、loss 損失、lost 遺失的"},
+{word:"lightning",ipa:"/ˈlaɪtnɪŋ/",pos:"n.",zh:"閃電",type:"song",tags:["root","suffix"],
+ parts:[["light","光","root"],["-ning","名詞字尾","suffix"]],
+ quote:"I was <mark>lightning</mark> before the thunder.",trans:"在雷聲之前，我已是閃電。",
+ source:"Imagine Dragons〈Thunder〉",yt:"https://www.youtube.com/watch?v=fKopy74weus",
+ tip:"先看到閃電、後聽到雷聲，因為光速比聲速快。light 家族還有 highlight 重點、sunlight 陽光。",
+ family:"thunder 雷聲、highlight 強調／重點、sunlight 陽光、flashlight 手電筒"},
+{word:"follower",ipa:"/ˈfɑːloʊər/",pos:"n.",zh:"追隨者；粉絲",type:"song",tags:["root","suffix"],
+ parts:[["follow","跟隨","root"],["-er","做……的人","suffix"]],
+ quote:"Not a “yes sir,” not a <mark>follower</mark>.",trans:"不是唯唯諾諾的人，也不是盲從者。",
+ source:"Imagine Dragons〈Thunder〉",yt:"https://www.youtube.com/watch?v=fKopy74weus",
+ tip:"follow 加 -er 是 follower，社群平台的「粉絲」就是它。following 是「追蹤中」。",
+ family:"follow 跟隨、following 追蹤中、leader 領導者、fighter 鬥士"},
+{word:"footprint",ipa:"/ˈfʊtprɪnt/",pos:"n.",zh:"腳印",type:"song",tags:["compound"],
+ parts:[["foot","腳","compound"],["print","印記","compound"]],
+ quote:"Not a <mark>footprint</mark> to be seen.",trans:"看不到任何腳印。",
+ source:"Idina Menzel〈Let It Go〉《冰雪奇緣》Frozen",yt:"https://www.youtube.com/watch?v=YVVTZgwYwVo",
+ tip:"foot ＋ print ＝腳印。carbon footprint 是碳足跡，fingerprint 是指紋。",
+ family:"fingerprint 指紋、barefoot 赤腳的、print 列印、printer 印表機"},
+{word:"anyway",ipa:"/ˈeniweɪ/",pos:"adv.",zh:"無論如何；反正",type:"song",tags:["compound"],
+ parts:[["any","任何","compound"],["way","方式；路","compound"]],
+ quote:"The cold never bothered me <mark>anyway</mark>.",trans:"反正寒冷從來不困擾我。",
+ source:"Idina Menzel〈Let It Go〉《冰雪奇緣》Frozen",yt:"https://www.youtube.com/watch?v=YVVTZgwYwVo",
+ tip:"any ＋ way ＝任何方式都可以，就是「無論如何」。anyone、anything、anywhere 都是 any 家族。",
+ family:"anyone 任何人、anything 任何事、anywhere 任何地方、always 總是"},
+{word:"enchanted",ipa:"/ɪnˈtʃæntɪd/",pos:"adj.",zh:"著迷的；被施魔法的",type:"song",tags:["prefix","root","suffix"],
+ parts:[["en-","使成為","prefix"],["chant","歌唱；咒語","root"],["-ed","感到……的","suffix"]],
+ quote:"I was <mark>enchanted</mark> to meet you.",trans:"遇見你，讓我著迷。",
+ source:"Taylor Swift〈Enchanted〉",yt:"https://www.youtube.com/watch?v=igIfiqqVHtA",
+ tip:"chant 是「歌唱、唸咒」：enchant 是用咒語使人著迷，charm 魅力也是親戚。",
+ family:"enchant 使著迷、chant 吟唱、charming 迷人的、enchanting 迷人的"},
+{word:"wonderstruck",ipa:"/ˈwʌndərstrʌk/",pos:"adj.",zh:"驚奇不已的；著迷的",type:"song",tags:["compound"],
+ parts:[["wonder","驚奇","compound"],["struck","被擊中的","compound"]],
+ quote:"I'm <mark>wonderstruck</mark>, blushing all the way home.",
+ trans:"我驚奇著迷，一路臉紅著回家。",
+ source:"Taylor Swift〈Enchanted〉",yt:"https://www.youtube.com/watch?v=igIfiqqVHtA",
+ tip:"wonder（驚奇）＋ struck（被擊中）＝被驚奇擊中。wonderful、wonderland 都是 wonder 家族。",
+ family:"wonderful 美妙的、wonderland 仙境、strike 擊打、thunderstruck 震驚的"},
+{word:"without",ipa:"/wɪˈðaʊt/",pos:"prep.",zh:"沒有；缺少",type:"song",tags:["compound"],
+ parts:[["with","相對；伴隨","compound"],["out","向外","compound"]],
+ quote:"It's been a long day <mark>without</mark> you, my friend.",
+ trans:"沒有你的日子，真的很漫長，我的朋友。",
+ source:"Wiz Khalifa ft. Charlie Puth〈See You Again〉",yt:"https://www.youtube.com/watch?v=RgKAFK5djSk",
+ tip:"without 是 with 的反面：with 是「有、一起」，without 是「沒有」。within 是「在……之內」。",
+ family:"within 在……之內、with 和／有、outside 外面、without doubt 無疑"},
+{word:"friend",ipa:"/frend/",pos:"n.",zh:"朋友",type:"song",tags:["root"],
+ parts:[["friend","愛著的人（古義）","root"]],
+ quote:"It's been a long day without you, my <mark>friend</mark>.",
+ trans:"沒有你的日子，真的很漫長，我的朋友。",
+ source:"Wiz Khalifa ft. Charlie Puth〈See You Again〉",yt:"https://www.youtube.com/watch?v=RgKAFK5djSk",
+ tip:"friend 的祖先是「愛著的人」。friendship 友誼、friendly 友善的、unfriendly 不友善的。",
+ family:"friendship 友誼、friendly 友善的、boyfriend 男朋友、girlfriend 女朋友"},
+{word:"bulletproof",ipa:"/ˈbʊlɪtpruːf/",pos:"adj.",zh:"防彈的；堅不可摧的",type:"song",tags:["compound"],
+ parts:[["bullet","子彈","compound"],["proof","抵擋的","compound"]],
+ quote:"I'm <mark>bulletproof</mark>, nothing to lose.",trans:"我堅不可摧，沒什麼好失去的。",
+ source:"David Guetta ft. Sia〈Titanium〉",yt:"https://www.youtube.com/watch?v=JRfuAukYTKg",
+ tip:"-proof 是「防……的」：waterproof 防水、fireproof 防火、bulletproof 防彈。",
+ family:"waterproof 防水的、fireproof 防火的、proof 證據、prove 證明"},
+{word:"titanium",ipa:"/taɪˈteɪniəm/",pos:"n.",zh:"鈦（金屬元素）",type:"song",tags:["root","suffix"],
+ parts:[["titan","泰坦巨人","root"],["-ium","元素字尾","suffix"]],
+ quote:"But I won't fall, I am <mark>titanium</mark>.",trans:"但我不會倒下，我是鈦。",
+ source:"David Guetta ft. Sia〈Titanium〉",yt:"https://www.youtube.com/watch?v=JRfuAukYTKg",
+ tip:"titanium 以希臘神話泰坦巨人 Titan 命名，-ium 是化學元素字尾：helium 氦、calcium 鈣。",
+ family:"helium 氦、calcium 鈣、titan 巨人／巨擘、metal 金屬"},
+{word:"champion",ipa:"/ˈtʃæmpiən/",pos:"n.",zh:"冠軍；擁護者",type:"song",tags:["root","suffix"],
+ parts:[["champ","戰場；田野","root"],["-ion","名詞字尾","suffix"]],
+ quote:"We are the <mark>champions</mark>, my friends.",trans:"我們是冠軍，我的朋友們。",
+ source:"Queen〈We Are the Champions〉",yt:"https://www.youtube.com/watch?v=04854XqcfCY",
+ tip:"champion 原意是「在戰場上為人而戰的人」，champ 也出現在 campaign 戰役／活動。",
+ family:"campaign 活動／戰役、championship 冠軍賽、camp 營地"},
+{word:"loser",ipa:"/ˈluːzər/",pos:"n.",zh:"輸家；失敗者",type:"song",tags:["root","suffix"],
+ parts:[["lose","失去；輸","root"],["-er","做……的人","suffix"]],
+ quote:"No time for <mark>losers</mark>.",trans:"沒時間留給輸家。",
+ source:"Queen〈We Are the Champions〉",yt:"https://www.youtube.com/watch?v=04854XqcfCY",
+ tip:"lose 去 e 加 -er 是 loser。注意拼字：looser 是「更鬆的」，多一個 o意思完全不同。",
+ family:"lose 失去、losing 失去中、loss 損失、winner 贏家"},
+{word:"dancing",ipa:"/ˈdænsɪŋ/",pos:"n.／v.",zh:"跳舞；舞蹈",type:"song",tags:["root","suffix"],
+ parts:[["dance","跳舞","root"],["-ing","進行式／名詞","suffix"]],
+ quote:"You are the <mark>Dancing</mark> Queen.",trans:"你就是舞后。",
+ source:"ABBA〈Dancing Queen〉",yt:"https://www.youtube.com/watch?v=xFrGuyw1V8s",
+ tip:"dance 去 e 加 -ing。dancer 舞者、dance floor 舞池。ABBA 是瑞典傳奇樂團。",
+ family:"dance 跳舞、dancer 舞者、singing 唱歌、queen 女王"},
+{word:"seventeen",ipa:"/ˌsevənˈtiːn/",pos:"num.",zh:"十七",type:"song",tags:["compound","suffix"],
+ parts:[["seven","七","compound"],["-teen","十（數字字尾）","suffix"]],
+ quote:"Young and sweet, only <mark>seventeen</mark>.",trans:"年輕甜美，才十七歲。",
+ source:"ABBA〈Dancing Queen〉",yt:"https://www.youtube.com/watch?v=xFrGuyw1V8s",
+ tip:"-teen 是「十」：thirteen、fourteen、seventeen。重音在 -teen，和 seventy（七十）不同。",
+ family:"thirteen 十三、sixteen 十六、seventy 七十、teenager 青少年"},
+{word:"belong",ipa:"/bɪˈlɔːŋ/",pos:"v.",zh:"屬於；歸屬",type:"song",tags:["prefix","root"],
+ parts:[["be-","成為","prefix"],["long","渴望；適合","root"]],
+ quote:"Take me home to the place I <mark>belong</mark>.",trans:"帶我回家，回到我歸屬的地方。",
+ source:"John Denver〈Take Me Home, Country Roads〉",yt:"https://www.youtube.com/watch?v=1vrEljMfXYo",
+ tip:"belong to 是「屬於」。belonging 是歸屬感，學校與班級最需要的感覺。",
+ family:"belonging 歸屬感、long for 渴望、home 家、country 鄉村／國家"},
+{word:"mountain",ipa:"/ˈmaʊntn/",pos:"n.",zh:"山",type:"song",tags:["root","suffix"],
+ parts:[["mont","山","root"],["-ain","名詞字尾","suffix"]],
+ quote:"West Virginia, <mark>mountain</mark> momma, take me home.",
+ trans:"西維吉尼亞，山之母，帶我回家。",
+ source:"John Denver〈Take Me Home, Country Roads〉",yt:"https://www.youtube.com/watch?v=1vrEljMfXYo",
+ tip:"mont 是「山」：mount 登上／山、amount 總量（堆成山）、Mont Blanc 白朗峰。",
+ family:"mount 登上、amount 總量、mountainous 多山的、valley 山谷"},
+{word:"boring",ipa:"/ˈbɔːrɪŋ/",pos:"adj.",zh:"無聊的；令人厭煩的",type:"song",tags:["root","suffix"],
+ parts:[["bore","使厭煩","root"],["-ing","令人……的","suffix"]],
+ quote:"I'm sittin' here in the <mark>boring</mark> room.",trans:"我坐在這間無聊的房間裡。",
+ source:"Fool's Garden〈Lemon Tree〉",yt:"https://www.youtube.com/watch?v=wCQfkEkePx8",
+ tip:"-ing 形容詞是「令人……的」，-ed 是「感到……的」：boring room 令人無聊，I'm bored 我感到無聊。",
+ family:"bored 感到無聊的、interesting 有趣的、interested 感興趣的、exciting 令人興奮的"},
+{word:"afternoon",ipa:"/ˌæftərˈnuːn/",pos:"n.",zh:"下午",type:"song",tags:["compound"],
+ parts:[["after","在……之後","compound"],["noon","正午","compound"]],
+ quote:"It's just another rainy Sunday <mark>afternoon</mark>.",
+ trans:"這只是又一個下雨的星期日下午。",
+ source:"Fool's Garden〈Lemon Tree〉",yt:"https://www.youtube.com/watch?v=wCQfkEkePx8",
+ tip:"after（之後）＋ noon（正午）＝下午。aftermath 後果、afterwards 之後，都是 after 家族。",
+ family:"noon 正午、afterwards 之後、aftermath 後果、rainy 下雨的"}
+
+];
+
+/* ================= 詞素圖鑑資料 =================
+   [詞素, 中文意思, 例字] */
+const ATLAS = {
+prefix:[
+["un-","不；反向動作","unhappy 不快樂、unlock 解鎖"],
+["re-","再次；回來","rewrite 重寫、return 返回"],
+["pre-","在前；預先","preview 預覽、predict 預測"],
+["dis-","不；分開","disagree 不同意、disappear 消失"],
+["mis-","錯誤地","misunderstand 誤解、mistake 錯誤"],
+["over-","過度；在上","overeat 吃太多、overcome 克服"],
+["under-","在下；不足","underground 地下、underestimate 低估"],
+["out-","向外；超越","outrun 跑得比……快、outcome 結果"],
+["inter-","在……之間","international 國際的、interview 面試"],
+["trans-","跨越；轉移","transport 運輸、translate 翻譯"],
+["sub-","在下","subway 地鐵、submarine 潛水艇"],
+["super-","超越；在上","supermarket 超市、superhero 超級英雄"],
+["anti-","反對；抗","antibiotic 抗生素、antisocial 反社會的"],
+["auto-","自己；自動","automatic 自動的、autobiography 自傳"],
+["bio-","生命","biology 生物學、biography 傳記"],
+["geo-","地球；土地","geography 地理、geology 地質學"],
+["tele-","遠距離","telephone 電話、television 電視"],
+["photo-","光","photograph 照片、photosynthesis 光合作用"],
+["micro-","微小","microscope 顯微鏡、microwave 微波"],
+["macro-","巨大；宏觀","macroeconomics 總體經濟學、macroscopic 宏觀的"],
+["multi-","多","multimedia 多媒體、multicultural 多元文化的"],
+["semi-","半","semicircle 半圓、semifinal 準決賽"],
+["non-","不；非","nonprofit 非營利的、nonsense 胡說"],
+["in- / im-","不（也作「進入」）","invisible 看不見的、impossible 不可能的；include 包含"],
+["ex-","向外；前任","export 出口、ex-president 前總統"],
+["pro-","向前；支持；在前","promote 促進、prologue 序幕"],
+["con- / com-","一起；共同","connect 連接、combine 結合"],
+["de-","向下；去除；往後","decrease 減少、debug 除錯、defer 延期"],
+["en- / em-","使成為","enable 使能夠、empower 賦權"],
+["fore-","在前；預先","forecast 預報、forehead 前額"],
+["co-","共同","cooperate 合作、coworker 同事"],
+["counter-","相反；對抗","counterattack 反擊、counteract 抵消"],
+["hyper-","過度；超越","hyperactive 過動的、hyperlink 超連結"],
+["ultra-","極端；超越","ultraviolet 紫外線、ultrasonic 超音波"]
+],
+root:[
+["port","攜帶","transport 運輸、import 進口、portable 可攜帶的"],
+["dict","說","predict 預測、dictionary 字典、contradict 反駁"],
+["spect / spec","看","inspect 檢查、respect 尊敬、spectator 觀眾"],
+["struct","建造","construct 建造、structure 結構、destruction 破壞"],
+["tract","拉","attract 吸引、tractor 拖拉機、extract 抽取"],
+["scrib / script","寫","describe 描述、manuscript 手稿、prescription 處方"],
+["aud","聽","audience 聽眾、audio 音訊、audible 聽得見的"],
+["vis / vid","看","vision 視力／願景、video 影片、invisible 看不見的"],
+["cred","相信","credit 信用／學分、incredible 難以置信的、credible 可信的"],
+["mort","死","mortal 凡人、immortal 不朽的、mortality 死亡率"],
+["viv / vit","活；生命","survive 生存、vital 至關重要的、revive 復甦"],
+["chron","時間","chronological 按時間順序的、synchronize 同步"],
+["phon","聲音","telephone 電話、microphone 麥克風、symphony 交響樂"],
+["graph","寫；描繪","photograph 照片、autograph 簽名、paragraph 段落"],
+["therm","熱","thermometer 溫度計、thermal 熱的"],
+["hydr","水","dehydrate 脫水、hydrant 消防栓"],
+["terr","土地；地球","territory 領土、terrain 地形、interred 埋葬的"],
+["voc / vok","呼叫；聲音","vocal 聲音的、vocabulary 詞彙、provoke 激怒"],
+["duc / duct","引導；帶領","produce 生產、conduct 引導／指揮、educate 教育"],
+["fac / fact","做；製造","factory 工廠、manufacture 製造、benefit 益處"],
+["mit / miss","送","transmit 傳送、mission 任務、permit 允許"],
+["pel / puls","推","repel 擊退、impulse 衝動、compel 強迫"],
+["rupt","破裂","interrupt 打斷、erupt 爆發、bankrupt 破產"],
+["vert / vers","轉","convert 轉換、reverse 逆轉、universe 宇宙"],
+["cap / cept","拿；抓住","capture 捕捉、accept 接受、capable 有能力的"],
+["sta / stat","站立","station 車站、constant 堅定的、status 狀態"],
+["sent / sens","感覺","sense 感覺、sensitive 敏感的、consent 同意"],
+["cogn / gnos","知道","recognize 認出、ignorance 無知、cognition 認知"],
+["log","話語；學問","dialogue 對話、biology 生物學、logic 邏輯"],
+["path","感受；疾病","sympathy 同情、empathy 同理心、pathology 病理學"],
+["gen","出生；種類；產生","generate 產生、genetics 遺傳學、generous 慷慨的"],
+["loc","地方","location 位置、local 當地的、relocate 搬遷"],
+["man","手","manual 手冊／手動的、manufacture 製造、manage 管理"],
+["ped","腳","pedal 踏板、pedestrian 行人、expedition 探險"],
+["corp","身體","corporation 公司、corpse 屍體、incorporate 納入"],
+["dent","牙齒","dentist 牙醫、dental 牙齒的、indent 縮排"],
+["aqua","水","aquarium 水族館、aquatic 水生的"],
+["bene","好；善","benefit 益處、benevolent 仁慈的、beneficial 有益的"],
+["mal","壞；不良","malfunction 故障、malicious 惡意的、malnutrition 營養不良"],
+["magn","大","magnificent 壯麗的、magnify 放大、magnitude 大小／規模"],
+["min","小；少","minimum 最小值、minor 次要的、diminish 減少"],
+["omni","全部","omnipotent 全能的、omnivore 雜食動物"],
+["uni","一","uniform 制服／一致的、universe 宇宙、unique 獨特的"],
+["bi","二","bicycle 腳踏車、bilingual 雙語的、binary 二進位的"],
+["tri","三","triangle 三角形、tripod 三腳架、trilogy 三部曲"],
+["cent","百","century 世紀、percent 百分比、centimeter 公分"],
+["dec","十","decade 十年、decimal 小數、December 十二月（古羅馬曆的第十月）"],
+["fin","結束；界限","finish 完成、final 最終的、infinite 無限的"],
+["dur","堅硬；持久","durable 耐用的、endure 忍受、duration 持續時間"],
+["fer","攜帶","transfer 轉移、defer 延期、prefer 更喜歡"],
+["sci","知道","science 科學、conscious 有意識的、conscience 良心"],
+["val","強壯；價值","valiant 勇敢的、value 價值、valid 有效的"],
+["memor","記得","memory 記憶、memorial 紀念的、memorize 背誦"],
+["imag","影像","imagine 想像、image 影像、imagination 想像力"],
+["mot / mov","移動","motion 運動、movement 移動、emotion 情緒"],
+["vinc / vict","征服；勝利","invincible 無敵的、victory 勝利、convince 說服"]
+],
+suffix:[
+["-able / -ible","能夠……的","readable 易讀的、visible 看得見的、unstoppable 勢不可擋的"],
+["-ful","充滿……的","wonderful 美妙的、helpful 有幫助的、careful 小心的"],
+["-less","沒有……的","fearless 無畏的、homeless 無家可歸的、endless 無止境的"],
+["-ness","狀態（形容詞→名詞）","kindness 仁慈、darkness 黑暗、happiness 快樂"],
+["-ment","行為；結果（名詞）","development 發展、agreement 協議、movement 移動"],
+["-tion / -sion","名詞字尾","action 行動、decision 決定、motion 運動"],
+["-er / -or","做……的人；工具","teacher 老師、actor 演員、computer 電腦"],
+["-ist","從事……的人","artist 藝術家、scientist 科學家、pianist 鋼琴家"],
+["-ity / -ty","性質（名詞）","activity 活動、safety 安全、brevity 簡潔"],
+["-ous","充滿……的","dangerous 危險的、famous 有名的、nervous 緊張的"],
+["-ive","具有……性質的","active 主動的、creative 有創意的、expensive 昂貴的"],
+["-al","形容詞／名詞字尾","natural 自然的、arrival 抵達、mortal 凡人"],
+["-ly","副詞；部分形容詞","quickly 迅速地、lovely 可愛的、friendly 友善的"],
+["-ize / -ise","使成為","modernize 現代化、organize 組織、memorize 背誦"],
+["-ify","使成為","simplify 簡化、beautify 美化、identify 識別"],
+["-ology","……學","biology 生物學、psychology 心理學、technology 科技"],
+["-phobia","恐懼","claustrophobia 幽閉恐懼症、arachnophobia 蜘蛛恐懼症"],
+["-phile","愛好者","bibliophile 愛書人、audiophile 音響愛好者"],
+["-cide","殺","insecticide 殺蟲劑、pesticide 農藥"],
+["-vorous","吃……的","herbivorous 草食的、carnivorous 肉食的、omnivorous 雜食的"],
+["-dom","狀態；領域","freedom 自由、kingdom 王國、wisdom 智慧"],
+["-ship","身分；關係；技能","friendship 友誼、leadership 領導力、scholarship 獎學金"],
+["-hood","狀態；時期；鄰里","childhood 童年、neighborhood 社區、adulthood 成年期"],
+["-ish","有點……；帶……性質","childish 幼稚的、selfish 自私的、reddish 帶紅色的"],
+["-y","形容詞／名詞字尾","sunny 晴朗的、honesty 誠實、beauty 美"],
+["-en","使成為；由……製成","widen 加寬、wooden 木製的、strengthen 強化"],
+["-ed","過去；感到……的","interested 感興趣的、troubled 困擾的、excited 興奮的"],
+["-ing","進行；令人……的","amazing 令人驚奇的、exciting 令人興奮的、boring 無聊的"],
+["-est","最……（最高級）","greatest 最偉大的、fastest 最快的、happiest 最快樂的"],
+["-ance / -ence","狀態（名詞）","importance 重要性、difference 差異、ignorance 無知"],
+["-ant / -ent","人；形容詞字尾","assistant 助理、different 不同的、constant 堅定的"],
+["-ary","與……有關的","ordinary 普通的、primary 主要的、dictionary 字典"],
+["-ic / -ical","與……有關的","poetic 詩意的、historical 歷史的、musical 音樂的"],
+["-ward","朝向","forward 向前、homeward 朝家、backward 向後"],
+["-wise","以……方式；就……而言","clockwise 順時針、otherwise 否則、likewise 同樣地"],
+["-age","狀態；費用；集合","courage 勇氣、baggage 行李、percentage 百分比"],
+["-ate","動詞／名詞字尾","activate 啟動、graduate 畢業、estimate 估計"],
+["-ure","行為；結果（名詞）","failure 失敗、pressure 壓力、nature 自然"]
+]
+};
+
+/* ================= 拼字工坊題目 ================= */
+const BUILDER = [
+{word:"unstoppable",zh:"勢不可擋的",pieces:["un-","stop","-able"],hint:"Sia 唱的：不＋停＋能夠……的"},
+{word:"rewrite",zh:"重寫；改寫",pieces:["re-","write"],hint:"《大娛樂家》：再次＋寫"},
+{word:"photograph",zh:"照片",pieces:["photo-","graph"],hint:"Ed Sheeran：光＋描繪"},
+{word:"superhero",zh:"超級英雄",pieces:["super-","hero"],hint:"The Script：超越＋英雄"},
+{word:"darkness",zh:"黑暗",pieces:["dark","-ness"],hint:"Simon & Garfunkel：黑暗的＋狀態"},
+{word:"wonderful",zh:"美妙的",pieces:["wonder","-ful"],hint:"Louis Armstrong：驚奇＋充滿"},
+{word:"transport",zh:"運輸",pieces:["trans-","port"],hint:"跨越＋攜帶"},
+{word:"invisible",zh:"看不見的",pieces:["in-","vis","-ible"],hint:"不＋看＋能夠……的"},
+{word:"biology",zh:"生物學",pieces:["bio-","log","-y"],hint:"生命＋學問＋名詞字尾"},
+{word:"fearless",zh:"無畏的",pieces:["fear","-less"],hint:"害怕＋沒有"}
+];
+
+/* ================= 程式邏輯 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function loadSet(key){ try{ return new Set(JSON.parse(localStorage.getItem(key)||"[]")); }catch(e){ return new Set(); } }
+function saveSet(key,set){ try{ localStorage.setItem(key, JSON.stringify([...set])); }catch(e){} }
+let favorites = loadSet("macaron-favorites");
+let learned = loadSet("macaron-learned");
+/* ---------- 登入、獎勵、進度與成績（本機帳號） ---------- */
+const LEVELS = [
+  [0,"新手烘焙師"],[100,"馬卡龍學徒"],[250,"字根小幫手"],[500,"詞素達人"],
+  [900,"歌詞獵人"],[1400,"名著探險家"],[2000,"莎士比亞學徒"],
+  [2800,"單字派對主廚"],[3800,"馬卡龍大師"],[5000,"傳奇烘焙師"]
+];
+const BADGES = [
+  ["first-login","初次登入","完成第一次登入",d=>d.loginDays.length>=1],
+  ["learn-10","甜點新手","學會 10 個單字",d=>d.learned.length>=10],
+  ["learn-30","字根探險家","學會 30 個單字",d=>d.learned.length>=30],
+  ["learn-50","半百達人","學會 50 個單字",d=>d.learned.length>=50],
+  ["learn-100","單字派對全制霸","學會全部 100 個單字",d=>d.learned.length>=100],
+  ["fav-10","收藏家","收藏 10 個單字",d=>d.favorites.length>=10],
+  ["quiz-10","猜字高手","拆解猜意思答對 10 題",d=>d.stats.quizCorrect>=10],
+  ["quiz-30","拆解大師","拆解猜意思答對 30 題",d=>d.stats.quizCorrect>=30],
+  ["quiz-acc","神射手","作答 20 題以上且正確率 80% 以上",d=>d.stats.quizAttempts>=20 && d.stats.quizCorrect/d.stats.quizAttempts>=0.8],
+  ["builder-5","拼字工匠","拼字工坊完成 5 個單字",d=>d.builderWords.length>=5],
+  ["builder-10","拼字主廚","拼字工坊完成 10 個單字",d=>d.builderWords.length>=10],
+  ["song-10","歌詞獵人","學會 10 個歌曲單字",d=>learnedByType(d,"song")>=10],
+  ["shake-10","劇場新星","學會 10 個莎士比亞單字",d=>learnedByType(d,"shakespeare")>=10],
+  ["classic-5","名著讀者","學會 5 個經典名著單字",d=>learnedByType(d,"classic")>=5],
+  ["points-500","小有積蓄","累積 500 馬卡龍幣",d=>d.points>=500],
+  ["points-1000","千幣俱樂部","累積 1000 馬卡龍幣",d=>d.points>=1000],
+  ["points-2000","馬卡龍富翁","累積 2000 馬卡龍幣",d=>d.points>=2000],
+  ["days-3","持之以恆","登入學習 3 天",d=>d.loginDays.length>=3],
+  ["days-7","一週達人","登入學習 7 天",d=>d.loginDays.length>=7]
+];
+function learnedByType(d,type){
+  const set = new Set(d.learned);
+  return WORDS.filter(w=>w.type===type && set.has(w.word)).length;
+}
+function defaultData(){
+  return {points:0,favorites:[],learned:[],awarded:[],badges:[],
+    stats:{quizAttempts:0,quizCorrect:0,builderDone:0},
+    quizCorrectWords:[],builderWords:[],activity:[],loginDays:[],lastLogin:""};
+}
+function loadAccounts(){
+  try{ return JSON.parse(localStorage.getItem("macaron-accounts-v1")||"{}"); }catch(e){ return {}; }
+}
+function saveAccounts(a){
+  try{ localStorage.setItem("macaron-accounts-v1", JSON.stringify(a)); }catch(e){}
+}
+let accounts = loadAccounts();
+let currentUserKey = "";
+try{ currentUserKey = sessionStorage.getItem("macaron-current-user")||""; }catch(e){}
+if(currentUserKey && !accounts[currentUserKey]) currentUserKey = "";
+function currentAccount(){ return currentUserKey ? accounts[currentUserKey] : null; }
+function currentData(){ const a=currentAccount(); return a ? a.data : null; }
+function todayStr(){
+  const n=new Date();
+  return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+}
+function nowStr(){
+  const n=new Date();
+  return todayStr()+" "+String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+}
+function toast(msg){
+  let t=$("#toast");
+  if(!t){ t=document.createElement("div"); t.id="toast"; t.className="toast"; t.setAttribute("aria-live","polite"); document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove("show"),3200);
+}
+function persistProgress(){
+  const d=currentData();
+  if(d){
+    d.favorites=[...favorites]; d.learned=[...learned];
+    saveAccounts(accounts);
+  }else{
+    saveSet("macaron-favorites",favorites);
+    saveSet("macaron-learned",learned);
+  }
+  renderAccount();
+}
+function logActivity(text){
+  const d=currentData(); if(!d) return;
+  d.activity.unshift({time:nowStr(),text});
+  d.activity=d.activity.slice(0,200);
+}
+function levelInfo(points){
+  let idx=0;
+  LEVELS.forEach((lv,i)=>{ if(points>=lv[0]) idx=i; });
+  const cur=LEVELS[idx], next=LEVELS[idx+1]||null;
+  const pct=next ? Math.min(100,Math.round((points-cur[0])/(next[0]-cur[0])*100)) : 100;
+  return {num:idx+1,name:cur[1],next,pct};
+}
+function checkBadges(silent){
+  const d=currentData(); if(!d) return;
+  BADGES.forEach(([id,name,desc,test])=>{
+    if(!d.badges.includes(id) && test(d)){
+      d.badges.push(id);
+      logActivity("解鎖徽章「"+name+"」");
+      if(!silent){ toast("解鎖徽章："+name+"！"); pop(); confetti(); }
+    }
+  });
+}
+let guestPrompted=false;
+function award(points,reason,onceKey,silent){
+  const d=currentData();
+  if(!d){
+    if(!silent && !guestPrompted){ guestPrompted=true; toast("登入後就能把進度與獎勵記錄下來喔！"); }
+    return false;
+  }
+  if(onceKey){
+    if(d.awarded.includes(onceKey)) return false;
+    d.awarded.push(onceKey);
+  }
+  const before=levelInfo(d.points).num;
+  d.points+=points;
+  logActivity(reason+"（+"+points+" 幣）");
+  const after=levelInfo(d.points);
+  if(!silent){
+    toast("+"+points+" 馬卡龍幣："+reason);
+    if(after.num>before){ setTimeout(()=>toast("升級了！Lv."+after.num+" "+after.name),3400); confetti(); }
+  }
+  checkBadges(silent);
+  persistProgress();
+  return true;
+}
+function dailyLoginReward(silent){
+  const d=currentData(); if(!d) return;
+  const today=todayStr();
+  if(!d.loginDays.includes(today)){
+    d.loginDays.push(today);
+    d.lastLogin=today;
+    award(5,"每日登入","daily-"+today,silent);
+  }else{
+    d.lastLogin=today;
+  }
+  checkBadges(silent);
+  persistProgress();
+}
+async function hashPassword(salt,pass){
+  const text=salt+"::"+pass;
+  try{
+    if(window.crypto && crypto.subtle){
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(e){}
+  let h1=0x811c9dc5,h2=0x01000193;
+  for(let i=0;i<text.length;i++){ h1^=text.charCodeAt(i); h1=Math.imul(h1,0x01000193); h2=Math.imul(h2^text.charCodeAt(i),0x85ebca6b); }
+  return (h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+function makeSalt(){
+  try{
+    const a=new Uint8Array(8); crypto.getRandomValues(a);
+    return [...a].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){ return String(Date.now())+String(Math.random()); }
+}
+function setCurrentUser(key){
+  currentUserKey=key||"";
+  try{
+    if(key) sessionStorage.setItem("macaron-current-user",key);
+    else sessionStorage.removeItem("macaron-current-user");
+  }catch(e){}
+  const d=currentData();
+  if(d){
+    favorites=new Set(d.favorites||[]);
+    learned=new Set(d.learned||[]);
+  }else{
+    favorites=loadSet("macaron-favorites");
+    learned=loadSet("macaron-learned");
+  }
+}
+function authInputs(){
+  return {name:$("#authName").value.trim(),pass:$("#authPass").value};
+}
+async function registerAccount(){
+  const {name,pass}=authInputs();
+  const msg=$("#authMsg");
+  if(name.length<1){ msg.textContent="請先輸入帳號（暱稱或座號）。"; return; }
+  if(pass.length<4){ msg.textContent="密碼至少要 4 個字元。"; return; }
+  const key=name.toLowerCase();
+  accounts=loadAccounts();
+  if(accounts[key]){ msg.textContent="這個帳號已經註冊過了，請直接登入。"; return; }
+  const salt=makeSalt();
+  const data=defaultData();
+  data.favorites=[...favorites];
+  data.learned=[...learned];
+  accounts[key]={displayName:name,salt,hash:await hashPassword(salt,pass),created:nowStr(),data};
+  saveAccounts(accounts);
+  setCurrentUser(key);
+  data.learned.forEach(w=>award(10,"學會單字 "+w,"learned-"+w,true));
+  dailyLoginReward(true);
+  try{ localStorage.removeItem("macaron-favorites"); localStorage.removeItem("macaron-learned"); }catch(e){}
+  msg.textContent="";
+  toast("註冊成功，歡迎加入馬卡龍派對，"+name+"！");
+  pop(); confetti();
+  renderCards(); renderAccount();
+}
+async function loginAccount(){
+  const {name,pass}=authInputs();
+  const msg=$("#authMsg");
+  const key=name.toLowerCase();
+  accounts=loadAccounts();
+  const acc=accounts[key];
+  if(!acc){ msg.textContent="找不到這個帳號，請確認拼字，或先註冊新帳號。"; return; }
+  if(await hashPassword(acc.salt,pass)!==acc.hash){ msg.textContent="密碼不正確，請再試一次。"; return; }
+  setCurrentUser(key);
+  dailyLoginReward(false);
+  msg.textContent="";
+  toast("歡迎回來，"+acc.displayName+"！");
+  renderCards(); renderAccount();
+}
+function logoutAccount(){
+  setCurrentUser("");
+  toast("已登出，進度都保存好了。");
+  renderCards(); renderAccount();
+}
+function downloadFile(filename,content,type){
+  const blob=new Blob(["\ufeff"+content],{type:type||"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function exportCsv(){
+  const acc=currentAccount(),d=currentData(); if(!acc||!d) return;
+  const accRate=d.stats.quizAttempts?Math.round(d.stats.quizCorrect/d.stats.quizAttempts*100)+"%":"—";
+  const rows=[["帳號","馬卡龍幣","等級","已學會","收藏","猜意思作答","猜意思答對","正確率","拼字完成","徽章數"],
+    [acc.displayName,d.points,"Lv."+levelInfo(d.points).num+" "+levelInfo(d.points).name,
+     d.learned.length,d.favorites.length,d.stats.quizAttempts,d.stats.quizCorrect,accRate,
+     d.stats.builderDone,d.badges.length],
+    [],["時間","學習與成績紀錄"]];
+  d.activity.forEach(a=>rows.push([a.time,a.text]));
+  const csv=rows.map(r=>r.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  downloadFile("macaron-scores-"+acc.displayName+".csv",csv,"text/csv;charset=utf-8");
+}
+function exportJson(){
+  const acc=currentAccount(),d=currentData(); if(!acc||!d) return;
+  downloadFile("macaron-progress-"+acc.displayName+".json",
+    JSON.stringify({account:acc.displayName,exportedAt:nowStr(),data:d},null,2),
+    "application/json;charset=utf-8");
+}
+function renderTeacherOverview(){
+  const box=$("#teacherOverview"); if(!box) return;
+  accounts=loadAccounts();
+  const list=Object.values(accounts).sort((a,b)=>b.data.points-a.data.points);
+  if(!list.length){ box.innerHTML="<p class='account-note'>這台裝置還沒有任何帳號。</p>"; return; }
+  box.innerHTML="<table class='reward-table'><thead><tr><th>帳號</th><th>馬卡龍幣</th><th>等級</th><th>已學會</th><th>正確率</th><th>拼字</th><th>徽章</th><th>最後登入</th></tr></thead><tbody>"+
+    list.map(a=>{
+      const d=a.data,lv=levelInfo(d.points);
+      const rate=d.stats.quizAttempts?Math.round(d.stats.quizCorrect/d.stats.quizAttempts*100)+"%":"—";
+      return "<tr><td>"+esc(a.displayName)+"</td><td>"+d.points+"</td><td>Lv."+lv.num+" "+esc(lv.name)+
+        "</td><td>"+d.learned.length+" / "+WORDS.length+"</td><td>"+rate+"</td><td>"+d.stats.builderDone+
+        "</td><td>"+d.badges.length+"</td><td>"+esc(d.lastLogin||"—")+"</td></tr>";
+    }).join("")+"</tbody></table>";
+}
+function renderAccount(){
+  const authBox=$("#authBox"),dashBox=$("#dashBox");
+  if(!authBox||!dashBox) return;
+  const acc=currentAccount(),d=currentData();
+  if(!acc||!d){
+    authBox.style.display="block"; dashBox.style.display="none";
+    renderTeacherOverview(); return;
+  }
+  authBox.style.display="none"; dashBox.style.display="block";
+  const lv=levelInfo(d.points);
+  $("#dashHello").textContent="歡迎回來，"+acc.displayName+"！";
+  $("#dashLevel").textContent="Lv."+lv.num+" "+lv.name+
+    (lv.next?"｜距離 Lv."+(lv.num+1)+"「"+lv.next[1]+"」還差 "+(lv.next[0]-d.points)+" 幣":"｜已達最高等級");
+  $("#levelFill").style.width=lv.pct+"%";
+  $("#dashPoints").textContent=d.points;
+  $("#dashLearned").textContent=d.learned.length+" / "+WORDS.length;
+  $("#dashFav").textContent=d.favorites.length;
+  $("#dashQuiz").textContent=d.stats.quizAttempts?
+    Math.round(d.stats.quizCorrect/d.stats.quizAttempts*100)+"%（"+d.stats.quizCorrect+"/"+d.stats.quizAttempts+"）":"—";
+  $("#dashBuilder").textContent=d.stats.builderDone;
+  $("#dashBadges").textContent=d.badges.length+" / "+BADGES.length;
+  $("#badgeGrid").innerHTML=BADGES.map(([id,name,desc])=>{
+    const got=d.badges.includes(id);
+    return "<div class='badge"+(got?" unlocked":"")+"'><b>"+(got?"★ ":"☆ ")+esc(name)+"</b><div>"+esc(desc)+"</div></div>";
+  }).join("");
+  $("#activityList").innerHTML=d.activity.length?
+    d.activity.slice(0,50).map(a=>"<li>"+esc(a.time)+"｜"+esc(a.text)+"</li>").join(""):
+    "<li>還沒有紀錄，去學第一個單字吧！</li>";
+  renderTeacherOverview();
+}
+function recordQuiz(word,correct){
+  const d=currentData(); if(!d) return;
+  d.stats.quizAttempts++;
+  if(correct){
+    d.stats.quizCorrect++;
+    const first=!d.quizCorrectWords.includes(word);
+    if(first) d.quizCorrectWords.push(word);
+    logActivity("拆解猜意思答對："+word);
+    award(first?20:2,"拆解猜意思答對 "+word,first?"quiz-"+word:null);
+  }else{
+    logActivity("拆解猜意思答錯："+word+"（不扣幣）");
+    checkBadges(true); persistProgress();
+  }
+}
+function recordBuilder(word){
+  const d=currentData(); if(!d) return;
+  d.stats.builderDone++;
+  const first=!d.builderWords.includes(word);
+  if(first) d.builderWords.push(word);
+  logActivity("拼字工坊完成："+word);
+  award(first?30:5,"拼字工坊完成 "+word,first?"builder-"+word:null);
+}
+if(currentUserKey){
+  const d=currentData();
+  favorites=new Set(d.favorites||[]);
+  learned=new Set(d.learned||[]);
+}
+
+
+let order = WORDS.map((_,i)=>i);
+let activeFilter = "all";
+
+/* ---------- 統計 ---------- */
+$("#statWords").textContent = WORDS.length;
+$("#statSongs").textContent = WORDS.filter(w=>w.type==="song").length;
+$("#statShake").textContent = WORDS.filter(w=>w.type==="shakespeare").length;
+$("#statClassic").textContent = WORDS.filter(w=>w.type==="classic").length;
+$("#statAtlas").textContent = ATLAS.prefix.length + ATLAS.root.length + ATLAS.suffix.length;
+
+/* ---------- 發音 ---------- */
+function speak(text, rate){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = rate || 0.85;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function quoteText(w){
+  return w.quote.replace(/<[^>]+>/g,"").replace(/…/g,"").trim();
+}
+
+/* ---------- 單字卡 ---------- */
+function cardHTML(w){
+  const parts = w.parts.map((p,i)=>
+    (i?'<span class="plus" aria-hidden="true">＋</span>':"") +
+    `<span class="part ${p[2]}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></span>`
+  ).join("");
+  const typeName = {song:"流行歌曲", shakespeare:"莎士比亞", classic:"經典名著"}[w.type] || w.type;
+  return `<article class="card ${w.type}" data-word="${esc(w.word)}">
+    <div class="card-top">
+      <div>
+        <span class="word">${esc(w.word)}</span><span class="pos">${esc(w.pos)}</span>
+        <div class="ipa">音標 ${esc(w.ipa)}</div>
+        <div class="zh answer">${esc(w.zh)}</div>
+      </div>
+      <div class="card-actions">
+        <button class="mini-btn fav" type="button" data-act="fav" data-word="${esc(w.word)}"
+          aria-pressed="${favorites.has(w.word)}" aria-label="收藏 ${esc(w.word)}" title="收藏">♥</button>
+        <button class="mini-btn learned" type="button" data-act="learned" data-word="${esc(w.word)}"
+          aria-pressed="${learned.has(w.word)}" aria-label="標記 ${esc(w.word)} 已學會" title="我學會了">✓</button>
+      </div>
+    </div>
+    <div class="parts" aria-label="單字拆解">${parts}</div>
+    <blockquote>${w.quote}<div class="trans answer">${esc(w.trans)}</div></blockquote>
+    <p class="source"><span class="tag ${w.type}">${typeName}</span>${esc(w.source)}</p>
+    <div class="tip"><b>記憶法：</b><span class="answer">${esc(w.tip)}</span></div>
+    <p class="family"><b>單字家族：</b>${esc(w.family)}</p>
+    <div class="card-foot">
+      <button class="speak" type="button" data-act="speak" data-word="${esc(w.word)}" aria-label="聽 ${esc(w.word)} 的發音">聽單字發音</button>
+      <button class="speak" type="button" data-act="speak-quote" data-word="${esc(w.word)}" aria-label="聽 ${esc(w.word)} 例句的發音">唸例句</button>
+      ${w.yt?`<a class="yt" href="${esc(w.yt)}" target="_blank" rel="noopener noreferrer">▶ YouTube 聽歌</a>`:""}
+    </div>
+  </article>`;
+}
+
+function matches(w, q){
+  if(activeFilter==="song" && w.type!=="song") return false;
+  if(activeFilter==="shakespeare" && w.type!=="shakespeare") return false;
+  if(activeFilter==="classic" && w.type!=="classic") return false;
+  if(["prefix","root","suffix"].includes(activeFilter) && !w.tags.includes(activeFilter)) return false;
+  if(activeFilter==="fav" && !favorites.has(w.word)) return false;
+  if(!q) return true;
+  const hay = [w.word,w.zh,w.source,w.family,w.tip,
+    w.parts.map(p=>p[0]+" "+p[1]).join(" ")].join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function renderCards(){
+  const q = $("#searchInput").value.trim().toLowerCase();
+  const list = order.map(i=>WORDS[i]).filter(w=>matches(w,q));
+  $("#cardGrid").innerHTML = list.map(cardHTML).join("");
+  $("#emptyBox").style.display = list.length ? "none" : "block";
+  $("#resultNote").textContent = `顯示 ${list.length} 張單字卡` +
+    (favorites.size?`｜已收藏 ${favorites.size} 個`:"") +
+    (learned.size?`｜已學會 ${learned.size} 個`:"");
+}
+
+$("#cardGrid").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-act]");
+  const card = e.target.closest(".card");
+  if(document.body.classList.contains("hide-answers") && card && !btn && !e.target.closest("a")){
+    card.classList.toggle("revealed"); return;
+  }
+  if(!btn) return;
+  const word = btn.dataset.word;
+  if(btn.dataset.act==="speak"){ speak(word, 0.8); award(2,"聽單字發音 "+word,"listen-"+word); }
+  if(btn.dataset.act==="speak-quote"){
+    const item = WORDS.find(x=>x.word===word);
+    if(item){ speak(quoteText(item), 0.9); award(3,"唸例句 "+word,"quote-"+word); }
+  }
+  if(btn.dataset.act==="fav"){
+    favorites.has(word) ? favorites.delete(word) : favorites.add(word);
+    persistProgress(); checkBadges(false); persistProgress(); renderCards();
+  }
+  if(btn.dataset.act==="learned"){
+    const now = !learned.has(word);
+    now ? learned.add(word) : learned.delete(word);
+    persistProgress(); if(now) award(10,"學會單字 "+word,"learned-"+word);
+    btn.setAttribute("aria-pressed", String(now));
+    if(now) pop();
+    renderCards();
+  }
+});
+$("#searchInput").addEventListener("input", renderCards);
+$("#filterPills").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-filter]"); if(!btn) return;
+  activeFilter = btn.dataset.filter;
+  $$("#filterPills .pill").forEach(p=>p.classList.toggle("active", p===btn));
+  renderCards();
+});
+$("#shuffleBtn").addEventListener("click", ()=>{ order = shuffle(order); renderCards(); });
+
+$("#dailyBtn").addEventListener("click", ()=>{
+  const now = new Date();
+  const day = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+  const w = WORDS[day % WORDS.length];
+  activeFilter = "all"; $("#searchInput").value = "";
+  $$("#filterPills .pill").forEach(p=>p.classList.toggle("active", p.dataset.filter==="all"));
+  renderCards();
+  const card = document.querySelector(`.card[data-word="${w.word}"]`);
+  if(card){
+    card.classList.add("highlight");
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(()=>card.classList.remove("highlight"), 3500);
+  }
+});
+
+/* ---------- 圖鑑 ---------- */
+let atlasTab = "all";
+function renderAtlas(){
+  const q = $("#atlasSearch").value.trim().toLowerCase();
+  const kinds = atlasTab==="all" ? ["prefix","root","suffix"] : [atlasTab];
+  const kindName = {prefix:"字首", root:"字根", suffix:"字尾"};
+  let html = "", count = 0;
+  kinds.forEach(kind=>{
+    ATLAS[kind].forEach(([form,mean,ex])=>{
+      if(q && !(form+" "+mean+" "+ex).toLowerCase().includes(q)) return;
+      count++;
+      const say = form.split("/")[0].replace(/-/g,"").trim();
+      html += `<div class="atlas-item ${kind}">
+        <div class="form">${esc(form)}</div>
+        <div class="mean">${kindName[kind]}｜${esc(mean)}</div>
+        <div class="ex">${esc(ex)}</div>
+        <button class="atlas-speak" type="button" data-say="${esc(say)}" aria-label="聽詞素 ${esc(form)} 的讀音">聽讀音</button></div>`;
+    });
+  });
+  $("#atlasGrid").innerHTML = html || `<div class="atlas-item"><div class="form">找不到</div><div class="ex">換個關鍵字試試看。</div></div>`;
+  $("#atlasNote").textContent = `顯示 ${count} 個詞素`;
+}
+$("#atlasSearch").addEventListener("input", renderAtlas);
+$("#atlasGrid").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-say]");
+  if(btn) speak(btn.dataset.say, 0.8);
+});
+$("#atlasTabs").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-atlas]"); if(!btn) return;
+  atlasTab = btn.dataset.atlas;
+  $$("#atlasTabs .pill").forEach(p=>p.classList.toggle("active", p===btn));
+  renderAtlas();
+});
+
+/* ---------- 小效果 ---------- */
+function confetti(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("#confetti");
+  const colors = ["#ffb7d5","#9fe8c6","#c9b8ff","#ffe58a","#9be2ff","#ffc39b"];
+  for(let i=0;i<42;i++){
+    const dot = document.createElement("i");
+    dot.style.left = Math.random()*100 + "vw";
+    dot.style.background = colors[i % colors.length];
+    dot.style.animationDelay = (Math.random()*0.5) + "s";
+    dot.style.width = dot.style.height = (10 + Math.random()*10) + "px";
+    box.appendChild(dot);
+    setTimeout(()=>dot.remove(), 3200);
+  }
+}
+let audioCtx = null;
+function pop(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(660, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.12);
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.2);
+  }catch(e){}
+}
+
+/* ---------- 遊戲一：拆解猜意思 ---------- */
+let quiz = {score:0, streak:0, count:0, current:null, done:false};
+function newQuiz(){
+  quiz.done = false;
+  quiz.current = WORDS[Math.floor(Math.random()*WORDS.length)];
+  const w = quiz.current;
+  const wrongs = shuffle(WORDS.filter(x=>x.zh!==w.zh)).slice(0,3).map(x=>x.zh);
+  const options = shuffle([w.zh, ...wrongs]);
+  $("#quizQuestion").innerHTML =
+    `「<strong>${esc(w.word)}</strong>」${esc(w.ipa)} 拆成 ` +
+    w.parts.map(p=>`<strong>${esc(p[0])}</strong>（${esc(p[1])}）`).join(" ＋ ") +
+    `，它是什麼意思？`;
+  $("#quizQuote").innerHTML = w.quote + `<div class="trans">出處：${esc(w.source)}</div>`;
+  $("#quizOptions").innerHTML = options.map(o=>
+    `<button class="option" type="button" data-answer="${esc(o)}">${esc(o)}</button>`).join("");
+  $("#quizFeedback").textContent = "";
+  $("#quizNext").style.display = "none";
+}
+$("#quizOptions").addEventListener("click", e=>{
+  const btn = e.target.closest(".option"); if(!btn || quiz.done) return;
+  const w = quiz.current;
+  if(btn.dataset.answer === w.zh){
+    quiz.done = true; quiz.count++; quiz.score += 10; quiz.streak++; recordQuiz(w.word,true);
+    btn.classList.add("correct");
+    $$("#quizOptions .option").forEach(o=>o.disabled = true);
+    $("#quizFeedback").textContent =
+      `答對了！${w.word}＝${w.zh}。家族字：${w.family}` +
+      (quiz.streak>=3 ? ` 連續答對 ${quiz.streak} 題，太厲害了！` : "");
+    $("#quizNext").style.display = "inline-flex";
+    pop(); if(quiz.streak % 3 === 0) confetti();
+  }else{
+    quiz.streak = 0; recordQuiz(w.word,false);
+    btn.classList.add("wrong"); btn.disabled = true;
+    $("#quizFeedback").textContent = "差一點點，不扣分。再看一次拆解，猜猜看哪個意思最合理？";
+  }
+  $("#quizScore").textContent = quiz.score;
+  $("#quizStreak").textContent = quiz.streak;
+  $("#quizCount").textContent = quiz.count;
+});
+$("#quizNext").addEventListener("click", newQuiz);
+
+/* ---------- 遊戲二：拼字工坊 ---------- */
+let builder = {index:0, selected:[], doneCount:0};
+function newBuilder(){
+  const item = BUILDER[builder.index % BUILDER.length];
+  builder.selected = [];
+  $("#builderTarget").textContent = `請拼出「${item.zh}」的英文單字（提示：${item.hint}）`;
+  $("#builderFeedback").textContent = "";
+  $("#builderNext").style.display = "none";
+  renderBuilderSlots();
+  $("#builderChips").innerHTML = shuffle(item.pieces).map(p=>
+    `<button class="chip" type="button" data-piece="${esc(p)}">${esc(p)}</button>`).join("");
+}
+function renderBuilderSlots(){
+  const item = BUILDER[builder.index % BUILDER.length];
+  $("#builderSlots").innerHTML = builder.selected.length
+    ? builder.selected.map(p=>`<span class="slot">${esc(p)}</span>`).join('<span class="plus">＋</span>')
+    : `<span class="slot placeholder">點下方零件，依序拼出 ${item.pieces.length} 塊馬卡龍</span>`;
+}
+$("#builderChips").addEventListener("click", e=>{
+  const btn = e.target.closest(".chip"); if(!btn || btn.disabled) return;
+  const item = BUILDER[builder.index % BUILDER.length];
+  const expected = item.pieces[builder.selected.length];
+  if(btn.dataset.piece === expected){
+    builder.selected.push(btn.dataset.piece);
+    btn.disabled = true; pop(); renderBuilderSlots();
+    if(builder.selected.length === item.pieces.length){
+      builder.doneCount++; recordBuilder(item.word);
+      $("#builderDone").textContent = builder.doneCount;
+      $("#builderFeedback").textContent = `拼好了：${item.word}＝${item.zh}。唸一次給自己聽聽看！`;
+      $("#builderNext").style.display = "inline-flex";
+      speak(item.word); confetti();
+    }else{
+      $("#builderFeedback").textContent = "對了，繼續下一塊。";
+    }
+  }else{
+    btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+    $("#builderFeedback").textContent = "這塊先放旁邊，想想看單字是從哪個零件開始的？";
+  }
+});
+$("#builderReset").addEventListener("click", newBuilder);
+$("#builderNext").addEventListener("click", ()=>{ builder.index++; newBuilder(); });
+
+/* ---------- 顯示切換 ---------- */
+function toggleBtn(id, fn){
+  $(id).addEventListener("click", ()=>{
+    const btn = $(id);
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", String(on)); fn(on);
+  });
+}
+toggleBtn("#hideBtn", on=>{
+  document.body.classList.toggle("hide-answers", on);
+  $$(".card.revealed").forEach(c=>c.classList.remove("revealed"));
+});
+toggleBtn("#fontBtn", on=>document.documentElement.classList.toggle("large", on));
+toggleBtn("#nightBtn", on=>document.body.classList.toggle("night", on));
+
+/* ---------- 帳號按鈕 ---------- */
+$("#loginBtn").addEventListener("click", loginAccount);
+$("#registerBtn").addEventListener("click", registerAccount);
+$("#authPass").addEventListener("keydown", e=>{ if(e.key==="Enter") loginAccount(); });
+$("#logoutBtn").addEventListener("click", logoutAccount);
+$("#exportCsvBtn").addEventListener("click", exportCsv);
+$("#exportJsonBtn").addEventListener("click", exportJson);
+$("#resetBtn").addEventListener("click", ()=>{
+  const acc=currentAccount(); if(!acc) return;
+  if(!confirm("確定要重置 "+acc.displayName+" 的進度、成績與獎勵嗎？此動作無法復原。")) return;
+  acc.data=defaultData();
+  favorites=new Set(); learned=new Set();
+  dailyLoginReward(true);
+  renderCards(); renderAccount();
+  toast("進度已重置，重新出發！");
+});
+
+/* ---------- 啟動 ---------- */
+if(currentUserKey) dailyLoginReward(true);
+renderAccount();
+renderCards();
+renderAtlas();
+newQuiz();
+newBuilder();
+</script>
+</body>
+</html>
