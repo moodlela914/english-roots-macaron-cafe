@@ -104,6 +104,7 @@ h2 .dot{color:var(--pink-deep)}
 .pill.active{background:var(--pink);border-color:var(--pink-deep);color:var(--pink-deep)}
 .pill.active[data-filter="song"]{background:var(--sky);border-color:var(--sky-deep);color:var(--sky-deep)}
 .pill.active[data-filter="shakespeare"]{background:var(--lav);border-color:var(--lav-deep);color:var(--lav-deep)}
+.pill.active[data-filter="oldies"]{background:var(--lemon);border-color:var(--lemon-deep,#c9a227);color:#7a5b00}
 .pill.active[data-filter="classic"]{background:var(--peach);border-color:var(--peach-deep);color:var(--peach-deep)}
 .result-note{color:var(--muted);font-weight:700}
 
@@ -123,6 +124,7 @@ h2 .dot{color:var(--pink-deep)}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:16px;background:var(--pink)}
 .card.song::before{background:repeating-linear-gradient(90deg,var(--sky) 0 34px,var(--mint) 34px 68px,var(--lemon) 68px 102px)}
 .card.shakespeare::before{background:repeating-linear-gradient(90deg,var(--lav) 0 34px,var(--pink) 34px 68px,var(--peach) 68px 102px)}
+.card.oldies::before{background:repeating-linear-gradient(90deg,var(--lemon) 0 34px,var(--peach) 34px 68px,var(--mint) 68px 102px)}
 .card.classic::before{background:repeating-linear-gradient(90deg,var(--peach) 0 34px,var(--lemon) 34px 68px,var(--mint) 68px 102px)}
 .card.highlight{outline:5px solid var(--lemon-deep);outline-offset:3px}
 .card-top{display:flex;align-items:flex-start;gap:.6rem;margin-top:.45rem}
@@ -274,11 +276,12 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
       <a class="btn lav" href="#atlas">查字根圖鑑</a>
     </div>
     <div class="stats" aria-label="網站內容統計">
-      <span class="stat">精選單字卡 <b id="statWords">100</b> 張</span>
+      <span class="stat">精選單字卡 <b id="statWords">140</b> 張</span>
       <span class="stat">流行／經典歌曲 <b id="statSongs">40</b> 張</span>
+      <span class="stat">英文老歌 <b id="statOldies">40</b> 張</span>
       <span class="stat">莎士比亞 <b id="statShake">40</b> 張</span>
       <span class="stat">經典名著 <b id="statClassic">20</b> 張</span>
-      <span class="stat">字首／字根／字尾 <b id="statAtlas">128</b> 個</span>
+      <span class="stat">字首／字根／字尾 <b id="statAtlas">300</b> 個</span>
     </div>
   </div>
 </header>
@@ -345,7 +348,7 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
         <div class="progress-track" aria-label="等級進度"><div class="progress-fill" id="levelFill"></div></div>
         <div class="dash-grid">
           <div class="dash-card">馬卡龍幣<b id="dashPoints">0</b></div>
-          <div class="dash-card">已學會單字<b id="dashLearned">0 / 100</b></div>
+          <div class="dash-card">已學會單字<b id="dashLearned">0 / 140</b></div>
           <div class="dash-card">我的收藏<b id="dashFav">0</b></div>
           <div class="dash-card">猜意思正確率<b id="dashQuiz">—</b></div>
           <div class="dash-card">拼字完成<b id="dashBuilder">0</b></div>
@@ -386,6 +389,7 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
     <div class="pills" id="filterPills" role="group" aria-label="篩選單字卡">
       <button class="pill active" type="button" data-filter="all">全部</button>
       <button class="pill" type="button" data-filter="song">流行歌曲</button>
+      <button class="pill" type="button" data-filter="oldies">英文老歌</button>
       <button class="pill" type="button" data-filter="shakespeare">莎士比亞</button>
       <button class="pill" type="button" data-filter="classic">經典名著</button>
       <button class="pill" type="button" data-filter="prefix">有字首</button>
@@ -481,7 +485,7 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
     <details>
       <summary>如何擴充成「全部詞素」資料庫</summary>
       <ul>
-        <li>英文詞素總數達數千個，本站先收錄高中、高職核心詞素與 100 張有出處的精選卡（流行歌曲 40、莎士比亞 40、經典名著 20）。</li>
+        <li>英文詞素總數達數千個，本站先收錄高中、高職核心詞素與 140 張有出處的精選卡（流行歌曲 40、英文老歌 40、莎士比亞 40、經典名著 20）。</li>
         <li>新增單字時，沿用同一資料格式：單字、音標、詞性、中文、拆解、例句、出處、記憶法、家族字。</li>
         <li>建議分級擴充：高一常用字首字尾 → 學測／統測高頻字根 → 學術字彙（AWL）詞素。</li>
       </ul>
@@ -1145,8 +1149,47 @@ const WORDS = [
  trans:"這只是又一個下雨的星期日下午。",
  source:"Fool's Garden〈Lemon Tree〉",yt:"https://www.youtube.com/watch?v=wCQfkEkePx8",
  tip:"after（之後）＋ noon（正午）＝下午。aftermath 後果、afterwards 之後，都是 after 家族。",
- family:"noon 正午、afterwards 之後、aftermath 後果、rainy 下雨的"}
-
+ family:"noon 正午、afterwards 之後、aftermath 後果、rainy 下雨的"},
+{word:"trouble",ipa:"/ˈtrʌbəl/",pos:"n.",zh:"麻煩；煩惱",type:"oldies",tags:["root"],parts:[["trouble","攪亂、麻煩","root"]],quote:"Yesterday, all my <mark>troubles</mark> seemed so far away.",trans:"昨天，我所有的煩惱似乎都離我好遠。",source:"The Beatles — “Yesterday”（1965）",yt:"https://www.youtube.com/watch?v=wXTJBr9tt8Q",tip:"trouble 像一團打結的線，把心情攪亂；歌詞用複數 troubles，表示一堆煩惱。",family:"troublesome 麻煩的、troubled 憂慮的、troublemaker 惹麻煩的人"},
+{word:"suddenly",ipa:"/ˈsʌdənli/",pos:"adv.",zh:"突然地",type:"oldies",tags:["root","suffix"],parts:[["sudden","突然的","root"],["-ly","副詞字尾","suffix"]],quote:"Oh, yesterday came <mark>suddenly</mark>.",trans:"喔，昨天突然就來了。",source:"The Beatles — “Yesterday”（1965）",yt:"https://www.youtube.com/watch?v=wXTJBr9tt8Q",tip:"sudden 是「突然的」，加 -ly 變副詞 suddenly。",family:"sudden 突然的、suddenness 突然"},
+{word:"refrain",ipa:"/rɪˈfreɪn/",pos:"v.",zh:"忍住；克制",type:"oldies",tags:["prefix","root"],parts:[["re-","向後、收回","prefix"],["frain","勒住、抑制","root"]],quote:"And anytime you feel the pain, hey Jude, <mark>refrain</mark>.",trans:"每當你感到痛苦，嘿，Jude，忍住別放棄。",source:"The Beatles — “Hey Jude”（1968）",yt:"https://www.youtube.com/watch?v=A_MjCqQoLLA",tip:"re- 是往後拉，frain 像韁繩勒住自己；合起來就是克制、忍住。",family:"refrain from 避免做、restrain 抑制"},
+{word:"remember",ipa:"/rɪˈmembər/",pos:"v.",zh:"記得；想起",type:"oldies",tags:["prefix","root"],parts:[["re-","再次","prefix"],["member","記得（memor）","root"]],quote:"<mark>Remember</mark> to let her into your heart.",trans:"記得讓她走進你的心裡。",source:"The Beatles — “Hey Jude”（1968）",yt:"https://www.youtube.com/watch?v=A_MjCqQoLLA",tip:"re- 再次加 member 記得，把事情再次放回腦中，就是記得。",family:"memory 記憶、memorable 難忘的、memorize 背誦"},
+{word:"weary",ipa:"/ˈwɪəri/",pos:"adj.",zh:"疲倦的；厭倦的",type:"oldies",tags:["root","suffix"],parts:[["wear","疲憊、磨損","root"],["-y","形容詞字尾","suffix"]],quote:"When you're <mark>weary</mark>, feeling small.",trans:"當你疲倦、覺得自己很渺小時。",source:"Simon & Garfunkel — “Bridge Over Troubled Water”（1970）",yt:"https://www.youtube.com/watch?v=4G-YQA_bsOU",tip:"wear 有磨損、耗盡的感覺，加 -y 成 weary，身心都被磨累了。",family:"weariness 疲倦、wearily 疲倦地、worn-out 精疲力竭的"},
+{word:"silver",ipa:"/ˈsɪlvər/",pos:"adj./n.",zh:"銀色的；銀",type:"oldies",tags:["root"],parts:[["silver","銀","root"]],quote:"Sail on, <mark>silver</mark> girl.",trans:"繼續航行吧，銀色女孩。",source:"Simon & Garfunkel — “Bridge Over Troubled Water”（1970）",yt:"https://www.youtube.com/watch?v=4G-YQA_bsOU",tip:"silver 是銀，銀色像月光灑在水面，帶著希望繼續前行。",family:"silvery 銀色的、silverware 銀器、silver lining 烏雲邊的希望"},
+{word:"afraid",ipa:"/əˈfreɪd/",pos:"adj.",zh:"害怕的",type:"oldies",tags:["prefix","root"],parts:[["a-","處於…狀態","prefix"],["fraid","驚嚇","root"]],quote:"No, I won't be <mark>afraid</mark>.",trans:"不，我不會害怕。",source:"Ben E. King — “Stand By Me”（1961）",yt:"https://www.youtube.com/watch?v=z5i9vT8wGY8",tip:"a- 表示處在某狀態，fraid 是驚嚇；處在驚嚇中就是害怕。",family:"fear 恐懼、frighten 使害怕"},
+{word:"darling",ipa:"/ˈdɑːrlɪŋ/",pos:"n.",zh:"親愛的；心愛的人",type:"oldies",tags:["root","suffix"],parts:[["dear","親愛的","root"],["-ling","小稱字尾","suffix"]],quote:"So <mark>darling</mark>, darling, stand by me.",trans:"所以親愛的，親愛的，陪在我身邊。",source:"Ben E. King — “Stand By Me”（1961）",yt:"https://www.youtube.com/watch?v=z5i9vT8wGY8",tip:"darling 源自 dear（親愛的）加 -ling，叫對方一聲「親愛的」。",family:"dear 親愛的、dearly 深深地"},
+{word:"drifter",ipa:"/ˈdrɪftər/",pos:"n.",zh:"漂泊者；流浪者",type:"oldies",tags:["root","suffix"],parts:[["drift","漂流","root"],["-er","做…的人","suffix"]],quote:"Two <mark>drifters</mark>, off to see the world.",trans:"兩個漂泊者，出發去看世界。",source:"Andy Williams — “Moon River”（1961）",yt:"https://www.youtube.com/watch?v=3tuJ34YgW0c",tip:"drift 是漂流，加 -er 指人；隨水漂流的人就是漂泊者。",family:"drift 漂流、drifting 漂泊的、driftwood 漂流木"},
+{word:"rainbow",ipa:"/ˈreɪnboʊ/",pos:"n.",zh:"彩虹",type:"oldies",tags:["root"],parts:[["rain","雨","compound"],["bow","弓、弧形","compound"]],quote:"We're after the same <mark>rainbow's</mark> end.",trans:"我們追尋著同一道彩虹的盡頭。",source:"Andy Williams — “Moon River”（1961）",yt:"https://www.youtube.com/watch?v=3tuJ34YgW0c",tip:"rain 雨加 bow 弓，雨後天空掛著一把彩色的弓，就是彩虹。",family:"rainy 多雨的、raincoat 雨衣、bow 弓"},
+{word:"somewhere",ipa:"/ˈsʌmwer/",pos:"adv.",zh:"在某處",type:"oldies",tags:["root"],parts:[["some","某個","compound"],["where","地方","compound"]],quote:"<mark>Somewhere</mark> over the rainbow, way up high.",trans:"在彩虹之上的某處，高高的地方。",source:"Judy Garland — “Over the Rainbow”（1939）",yt:"https://www.youtube.com/watch?v=DmaM1jFk8pM",tip:"some 某個加 where 地方，某個地方就是 somewhere。",family:"someone 某人、something 某事、somehow 不知怎麼地"},
+{word:"lullaby",ipa:"/ˈlʌləbaɪ/",pos:"n.",zh:"搖籃曲；催眠曲",type:"oldies",tags:["root"],parts:[["lull","安撫、使平靜","compound"],["by","在旁邊","compound"]],quote:"There's a land that I heard of once in a <mark>lullaby</mark>.",trans:"有一個我曾在搖籃曲裡聽說的地方。",source:"Judy Garland — “Over the Rainbow”（1939）",yt:"https://www.youtube.com/watch?v=DmaM1jFk8pM",tip:"lull 是輕聲安撫，lullaby 就是在旁邊輕唱哄睡的搖籃曲。",family:"lull 使平靜、lulling 催眠的"},
+{word:"melody",ipa:"/ˈmelədi/",pos:"n.",zh:"旋律",type:"oldies",tags:["root","suffix"],parts:[["melo-","歌曲","root"],["-dy","歌唱","suffix"]],quote:"Those old <mark>melodies</mark> still sound so good to me.",trans:"那些老旋律聽起來還是那麼動聽。",source:"Carpenters — “Yesterday Once More”（1973）",yt:"https://www.youtube.com/watch?v=Qmcf5pPUX60",tip:"melo- 源自希臘文 melos（歌曲），melody 就是歌曲的旋律。",family:"melodic 旋律的、melodious 悅耳的"},
+{word:"memorize",ipa:"/ˈmeməraɪz/",pos:"v.",zh:"背誦；記住",type:"oldies",tags:["root","suffix"],parts:[["memor","記憶","root"],["-ize","動詞字尾","suffix"]],quote:"And I'd <mark>memorize</mark> each word.",trans:"而我會把每一個字都背下來。",source:"Carpenters — “Yesterday Once More”（1973）",yt:"https://www.youtube.com/watch?v=Qmcf5pPUX60",tip:"memor 是記憶，加 -ize 變動詞；把東西放進記憶裡就是背誦。",family:"memory 記憶、memorable 難忘的、memorization 背誦"},
+{word:"creation",ipa:"/kriˈeɪʃən/",pos:"n.",zh:"創造；天地萬物",type:"oldies",tags:["root","suffix"],parts:[["creat","創造","root"],["-ion","名詞字尾","suffix"]],quote:"I'm on the top of the world lookin' down on <mark>creation</mark>.",trans:"我站在世界之巔，俯瞰著天地萬物。",source:"Carpenters — “Top of the World”（1973）",yt:"https://www.youtube.com/watch?v=dTMPTC4Bo5M",tip:"creat 創造加 -ion 名詞字尾；被創造出來的萬物就是 creation。",family:"create 創造、creative 有創意的、creator 創造者"},
+{word:"wonder",ipa:"/ˈwʌndər/",pos:"n./v.",zh:"驚奇；想知道",type:"oldies",tags:["root"],parts:[["wonder","驚奇","root"]],quote:"There is <mark>wonder</mark> in most everything I see.",trans:"我所見的幾乎一切都充滿驚奇。",source:"Carpenters — “Top of the World”（1973）",yt:"https://www.youtube.com/watch?v=dTMPTC4Bo5M",tip:"wonder 是心裡冒出的「哇！」與好奇，看什麼都覺得神奇。",family:"wonderful 美好的、wonderland 仙境、wondering 好奇的"},
+{word:"dawn",ipa:"/dɔːn/",pos:"n.",zh:"黎明；破曉",type:"oldies",tags:["root"],parts:[["dawn","破曉","root"]],quote:"But the <mark>dawn</mark> is breakin', it's early morn.",trans:"但黎明將至，天色微亮。",source:"Peter, Paul and Mary — “Leaving on a Jet Plane”（1969）",yt:"https://www.youtube.com/watch?v=3yD0yQXfeac",tip:"dawn 是天剛亮的時刻，dawn is breaking 就是黎明破曉。",family:"daybreak 破曉、dawning 曙光、sunrise 日出"},
+{word:"kiss",ipa:"/kɪs/",pos:"v./n.",zh:"親吻",type:"oldies",tags:["root"],parts:[["kiss","親吻","root"]],quote:"So <mark>kiss</mark> me and smile for me.",trans:"所以親吻我，並為我微笑。",source:"Peter, Paul and Mary — “Leaving on a Jet Plane”（1969）",yt:"https://www.youtube.com/watch?v=3yD0yQXfeac",tip:"kiss 發音短而輕，像嘴唇輕碰的聲音，記住這個告別之吻。",family:"kissing 親吻的、air kiss 飛吻"},
+{word:"thyme",ipa:"/taɪm/",pos:"n.",zh:"百里香（香草）",type:"oldies",tags:["root"],parts:[["thyme","百里香","root"]],quote:"Parsley, sage, rosemary and <mark>thyme</mark>.",trans:"巴西里、鼠尾草、迷迭香與百里香。",source:"Simon & Garfunkel — “Scarborough Fair”（1966）",yt:"https://www.youtube.com/watch?v=-Jj4s9I-53g",tip:"thyme 讀音同 time（時間），但拼法不同；它是歌中四種香草之一。",family:"herb 香草、rosemary 迷迭香、sage 鼠尾草"},
+{word:"cambric",ipa:"/ˈkeɪmbrɪk/",pos:"n./adj.",zh:"細麻布；細麻布的",type:"oldies",tags:["root"],parts:[["cambric","細麻布（源自法國康布雷）","root"]],quote:"Tell her to make me a <mark>cambric</mark> shirt.",trans:"告訴她為我做一件細麻布襯衫。",source:"Simon & Garfunkel — “Scarborough Fair”（1966）",yt:"https://www.youtube.com/watch?v=-Jj4s9I-53g",tip:"cambric 源自法國紡織重鎮 Cambrai（康布雷），是當地出名的細麻布。",family:"linen 亞麻布、shirt 襯衫、fabric 布料"},
+{word:"cannonball",ipa:"/ˈkænənˌbɔːl/",pos:"n.",zh:"砲彈",type:"oldies",tags:["root"],parts:[["cannon","大砲","compound"],["ball","球","compound"]],quote:"How many times must the <mark>cannonballs</mark> fly before they're forever banned?",trans:"砲彈還要飛多少次，才會永遠被禁止？",source:"Bob Dylan — “Blowin' in the Wind”（1963）",yt:"https://www.youtube.com/watch?v=MMFj8uDubsE",tip:"大砲 cannon 加上球 ball，就是圓圓的砲彈 cannonball，複合字直接拆開記。",family:"cannon 大砲、ball 球"},
+{word:"sail",ipa:"/seɪl/",pos:"v.",zh:"航行；揚帆",type:"oldies",tags:["root"],parts:[["sail","航行；船帆","root"]],quote:"How many seas must a white dove <mark>sail</mark> before she sleeps in the sand?",trans:"白鴿要航行過多少片海洋，才能在沙灘上安睡？",source:"Bob Dylan — “Blowin' in the Wind”（1963）",yt:"https://www.youtube.com/watch?v=MMFj8uDubsE",tip:"sail 和 sale 同音：船帆 sail 揚起就出航，別和特賣 sale 搞混。",family:"sailor 水手、sailing 航行、sailboat 帆船"},
+{word:"hunger",ipa:"/ˈhʌŋɡər/",pos:"n./v.",zh:"飢餓；渴望",type:"oldies",tags:["root"],parts:[["hunger","飢餓；渴望","root"]],quote:"I've <mark>hungered</mark> for your touch a long, lonely time.",trans:"我渴望你的觸碰，已經好長一段孤單的時光。",source:"The Righteous Brothers — “Unchained Melody”（1965）",yt:"https://www.youtube.com/watch?v=te51eVrFWEc",tip:"hungry 是「肚子餓的」，hunger 是名詞「飢餓」，歌裡引申為深深的渴望。",family:"hungry 飢餓的、hungrily 飢餓地"},
+{word:"river",ipa:"/ˈrɪvər/",pos:"n.",zh:"河流",type:"oldies",tags:["root"],parts:[["river","河流","root"]],quote:"Lonely <mark>rivers</mark> flow to the sea, to the sea.",trans:"孤單的河流流向大海，流向大海。",source:"The Righteous Brothers — “Unchained Melody”（1965）",yt:"https://www.youtube.com/watch?v=te51eVrFWEc",tip:"river 開頭的 riv- 有「流動」的聯想，如 rival 原是住在河對岸的對手。",family:"riverbank 河岸、riverside 河邊"},
+{word:"surely",ipa:"/ˈʃʊrli/",pos:"adv.",zh:"必定；無疑地",type:"oldies",tags:["root","suffix"],parts:[["sure","確定的","root"],["-ly","副詞字尾","suffix"]],quote:"Like a river flows <mark>surely</mark> to the sea.",trans:"就像河流必定流向大海。",source:"Elvis Presley — “Can't Help Falling in Love”（1961）",yt:"https://www.youtube.com/watch?v=qsB2S4cuVOA",tip:"sure（確定的）加副詞字尾 -ly，就是「必定、無疑地」surely。",family:"sure 確定的、ensure 確保、assurance 保證"},
+{word:"wise",ipa:"/waɪz/",pos:"adj.",zh:"明智的；有智慧的",type:"oldies",tags:["root"],parts:[["wise","智慧","root"]],quote:"<mark>Wise</mark> men say only fools rush in.",trans:"智者說，只有傻瓜才會貿然投入。",source:"Elvis Presley — “Can't Help Falling in Love”（1961）",yt:"https://www.youtube.com/watch?v=qsB2S4cuVOA",tip:"wise men 就是「智者」，wise 加 -dom 成 wisdom（智慧）。",family:"wisdom 智慧、wisely 明智地、otherwise 否則"},
+{word:"tender",ipa:"/ˈtendər/",pos:"adj.",zh:"溫柔的；柔軟的",type:"oldies",tags:["root"],parts:[["tender","溫柔；柔軟","root"]],quote:"Love me <mark>tender</mark>, love me sweet.",trans:"溫柔地愛我，甜蜜地愛我。",source:"Elvis Presley — “Love Me Tender”（1956）",yt:"https://www.youtube.com/watch?v=-9dtQzg7gDM",tip:"tender 像輕輕捧著易碎品一樣溫柔，也可指肉質軟嫩。",family:"tenderly 溫柔地、tenderness 溫柔"},
+{word:"fulfill",ipa:"/fʊlˈfɪl/",pos:"v.",zh:"實現；履行",type:"oldies",tags:["root"],parts:[["full","滿的","compound"],["fill","填滿","compound"]],quote:"All my dreams <mark>fulfill</mark>.",trans:"我所有的夢想都實現了。",source:"Elvis Presley — “Love Me Tender”（1956）",yt:"https://www.youtube.com/watch?v=-9dtQzg7gDM",tip:"full（滿）加 fill（填滿）：把夢想填到全滿，就是實現 fulfill。",family:"fulfillment 實現、fulfilling 令人滿足的"},
+{word:"autumn",ipa:"/ˈɔːtəm/",pos:"n.",zh:"秋天",type:"oldies",tags:["root"],parts:[["autumn","秋天","root"]],quote:"And frolicked in the <mark>autumn</mark> mist in a land called Honalee.",trans:"在名叫 Honalee 的土地上，於秋霧中嬉戲。",source:"Peter, Paul and Mary — “Puff, the Magic Dragon”（1963）",yt:"https://www.youtube.com/watch?v=Y7lmAc3LKWM",tip:"autumn 結尾的 n 不發音；美式英語也常用 fall 指秋天。",family:"autumnal 秋天的、fall 秋天"},
+{word:"dragon",ipa:"/ˈdræɡən/",pos:"n.",zh:"龍",type:"oldies",tags:["root"],parts:[["dragon","龍","root"]],quote:"Puff, the magic <mark>dragon</mark>, lived by the sea.",trans:"魔法龍 Puff 住在海邊。",source:"Peter, Paul and Mary — “Puff, the Magic Dragon”（1963）",yt:"https://www.youtube.com/watch?v=Y7lmAc3LKWM",tip:"dragon 和 drag（拖）只差一個字母：想像龍拖著長長的尾巴。",family:"dragonfly 蜻蜓"},
+{word:"valley",ipa:"/ˈvæli/",pos:"n.",zh:"山谷；溪谷",type:"oldies",tags:["root","suffix"],parts:[["vall","山谷","root"],["-ey","名詞字尾","suffix"]],quote:"Or when the <mark>valley</mark>'s hushed and white with snow.",trans:"或是當山谷寂靜、覆滿白雪時。",source:"Bing Crosby — “Danny Boy”（1945）",yt:"https://www.youtube.com/watch?v=Q2QtBYR7NJs",tip:"vall 是山谷，想到兩座山夾著一條 V 形的 valley，雪靜靜躺在谷底。",family:"vale 山谷"},
+{word:"summer",ipa:"/ˈsʌmər/",pos:"n.",zh:"夏天；夏季",type:"oldies",tags:["root"],parts:[["summer","夏天（源自古英文 sumor）","root"]],quote:"The <mark>summer</mark>'s gone, and all the roses falling.",trans:"夏天已經離去，玫瑰也紛紛凋落。",source:"Bing Crosby — “Danny Boy”（1945）",yt:"https://www.youtube.com/watch?v=Q2QtBYR7NJs",tip:"summer 是完整字根不用硬拆；記住 summer 離去、玫瑰凋落的離別畫面。",family:"summery 夏天的、summertime 夏季"},
+{word:"acquaintance",ipa:"/əˈkweɪntəns/",pos:"n.",zh:"熟人；相識的人",type:"oldies",tags:["prefix","root","suffix"],parts:[["ac-","朝向、使","prefix"],["quaint","知道、熟悉","root"],["-ance","名詞字尾","suffix"]],quote:"Should auld <mark>acquaintance</mark> be forgot?",trans:"老朋友難道應該被遺忘嗎？",source:"傳統蘇格蘭民謠 — “Auld Lang Syne”（1788）",yt:"https://www.youtube.com/watch?v=2VyUHfLQVa0",tip:"ac- 使人走向 quaint（熟悉），加上 -ance 變名詞，就是「相識的熟人」。",family:"acquaint 使認識、acquainted 熟悉的"},
+{word:"kindness",ipa:"/ˈkaɪndnəs/",pos:"n.",zh:"仁慈；善意",type:"oldies",tags:["root","suffix"],parts:[["kind","仁慈的、友善的","root"],["-ness","名詞字尾，表示狀態或特質","suffix"]],quote:"We'll tak a cup o' <mark>kindness</mark> yet.",trans:"我們仍要舉起一杯善意之酒。",source:"傳統蘇格蘭民謠 — “Auld Lang Syne”（1788）",yt:"https://www.youtube.com/watch?v=2VyUHfLQVa0",tip:"kind（友善的）加 -ness（特質）就是 kindness；想像把善意倒進杯裡敬老朋友。",family:"kind 友善的、kindly 親切地、unkind 不友善的"},
+{word:"holy",ipa:"/ˈhoʊli/",pos:"adj.",zh:"神聖的；聖潔的",type:"oldies",tags:["root","suffix"],parts:[["hol","完整、神聖（與 whole 同源）","root"],["-y","形容詞字尾","suffix"]],quote:"Silent night, <mark>holy</mark> night.",trans:"平安夜，聖善夜。",source:"Dean Martin — “Silent Night”（1952）",yt:"https://www.youtube.com/watch?v=hLbehm6fcUA",tip:"hol 與 whole（完整）同源，身心完整無缺就是 holy 神聖；別和 hole（洞）搞混。",family:"holiness 神聖、holiday 假日、wholly 完全地"},
+{word:"bright",ipa:"/braɪt/",pos:"adj.",zh:"明亮的；光明的",type:"oldies",tags:["root"],parts:[["bright","明亮、發光","root"]],quote:"All is calm, all is <mark>bright</mark>.",trans:"萬籟俱寂，一片光明。",source:"Dean Martin — “Silent Night”（1952）",yt:"https://www.youtube.com/watch?v=hLbehm6fcUA",tip:"bright 是完整字根；-ight 發音和 light、night 一樣，夜裡有光就是 bright。",family:"brighten 使明亮、brightly 明亮地、brightness 明亮"},
+{word:"blossom",ipa:"/ˈblɑːsəm/",pos:"n.",zh:"花；花朵",type:"oldies",tags:["root"],parts:[["bloss","開花（與 bloom 同源）","root"],["-om","名詞字尾","suffix"]],quote:"<mark>Blossom</mark> of snow, may you bloom and grow.",trans:"雪白的花兒，願你綻放、成長。",source:"Christopher Plummer — “Edelweiss”（1965）《真善美》",yt:"https://www.youtube.com/watch?v=8bL2BCiFkTk",tip:"bloss 和 bloom（開花）是親戚，blossom 就是開出來的花。",family:"bloom 開花、blooming 盛開的"},
+{word:"forever",ipa:"/fərˈevər/",pos:"adv.",zh:"永遠；永遠地",type:"oldies",tags:["prefix","root"],parts:[["for-","持續、一直","prefix"],["ever","永遠、任何時候","root"]],quote:"Bloom and grow <mark>forever</mark>.",trans:"永遠綻放、永遠成長。",source:"Christopher Plummer — “Edelweiss”（1965）《真善美》",yt:"https://www.youtube.com/watch?v=8bL2BCiFkTk",tip:"for（一直）加 ever（永遠）就是 forever；花一直開、家鄉一直被祝福。",family:"ever 永遠、everlasting 永恆的"},
+{word:"september",ipa:"/sepˈtembər/",pos:"n.",zh:"九月",type:"oldies",tags:["prefix","suffix"],parts:[["sept","七（拉丁文 septem）","prefix"],["-ember","月份字尾","suffix"]],quote:"Try to remember the kind of <mark>September</mark>.",trans:"試著回想那樣的九月。",source:"Jerry Orbach — “Try to Remember”（1960）",yt:"https://www.youtube.com/watch?v=8uGlL0xafP8",tip:"sept 是七，September 原是古羅馬曆的第七個月，後來才變成現在的九月。",family:"septet 七重奏、septuple 七倍的"},
+{word:"mellow",ipa:"/ˈmeloʊ/",pos:"adj.",zh:"柔和的；醇厚的",type:"oldies",tags:["root"],parts:[["mell","蜂蜜、柔和（拉丁文 mel）","root"],["-ow","形容詞字尾","suffix"]],quote:"When life was slow and oh, so <mark>mellow</mark>.",trans:"當生活緩慢，而且如此溫潤柔和。",source:"Jerry Orbach — “Try to Remember”（1960）",yt:"https://www.youtube.com/watch?v=8uGlL0xafP8",tip:"mell 是蜂蜜，像蜂蜜一樣甜潤柔和的感覺就是 mellow，秋天的九月最 mellow。",family:"mellowly 柔和地、mellowness 柔和"}
 ];
 
 /* ================= 詞素圖鑑資料 =================
@@ -1186,7 +1229,33 @@ prefix:[
 ["co-","共同","cooperate 合作、coworker 同事"],
 ["counter-","相反；對抗","counterattack 反擊、counteract 抵消"],
 ["hyper-","過度；超越","hyperactive 過動的、hyperlink 超連結"],
-["ultra-","極端；超越","ultraviolet 紫外線、ultrasonic 超音波"]
+["ultra-","極端；超越","ultraviolet 紫外線、ultrasonic 超音波"],
+["ab-", "離開、遠離", "absent 缺席、abnormal 異常的"],
+["ad-", "朝向、接近", "adapt 適應、advance 前進"],
+["ambi-", "兩邊、兩者", "ambiguous 模稜兩可的、ambidextrous 左右手都靈巧的"],
+["ante-", "在……之前", "antecedent 先例、antedate 早於"],
+["circum-", "周圍、環繞", "circumstance 情況、circumnavigate 環航"],
+["dia-", "穿過、橫越", "dialogue 對話、diameter 直徑"],
+["epi-", "在……之上、附加", "epidemic 流行病、epilogue 結語"],
+["eu-", "好、美好", "eulogy 悼詞、euphoria 狂喜"],
+["extra-", "在……之外、額外", "extraordinary 非凡的、extracurricular 課外的"],
+["hetero-", "不同、異類", "heterogeneous 異質的、heterodox 非正統的"],
+["homo-", "相同、同類", "homogeneous 同質的、homonym 同音異義字"],
+["hypo-", "在……之下、過少", "hypothesis 假設、hypothermia 體溫過低"],
+["infra-", "在……之下、基礎", "infrastructure 基礎建設、infrared 紅外線的"],
+["intra-", "在……之內", "intranet 內部網路、intravenous 靜脈注射的"],
+["iso-", "相等、相同", "isosceles 等腰的、isotope 同位素"],
+["meta-", "超越、改變", "metaphor 隱喻、metamorphosis 變形"],
+["mid-", "中間", "midnight 午夜、midterm 期中的"],
+["mono-", "單一", "monopoly 壟斷、monotone 單調的聲音"],
+["neo-", "新", "neologism 新詞、neonatal 新生兒的"],
+["pan-", "全部、遍及", "panorama 全景、pandemic 全球大流行病"],
+["para-", "旁邊、平行、近似", "parallel 平行的、paradox 悖論"],
+["peri-", "周圍、附近", "perimeter 周長、period 時期"],
+["poly-", "多", "polygon 多邊形、polyglot 通曉多種語言者"],
+["post-", "在……之後", "postpone 延後、postgraduate 研究所的"],
+["retro-", "向後、回溯", "retrospect 回顧、retroactive 有追溯效力的"],
+["sym- / syn-", "一起、共同", "sympathy 同情、synchronize 同步"]
 ],
 root:[
 ["port","攜帶","transport 運輸、import 進口、portable 可攜帶的"],
@@ -1244,7 +1313,111 @@ root:[
 ["memor","記得","memory 記憶、memorial 紀念的、memorize 背誦"],
 ["imag","影像","imagine 想像、image 影像、imagination 想像力"],
 ["mot / mov","移動","motion 運動、movement 移動、emotion 情緒"],
-["vinc / vict","征服；勝利","invincible 無敵的、victory 勝利、convince 說服"]
+["vinc / vict","征服；勝利","invincible 無敵的、victory 勝利、convince 說服"],
+["act", "做、行動", "action 行動、active 活躍的"],
+["agr", "農田、農業", "agriculture 農業、agrarian 土地的"],
+["alt", "高", "altitude 海拔、exalt 提升"],
+["am", "愛", "amateur 業餘愛好者、amiable 和藹可親的"],
+["anim", "生命、心靈", "animal 動物、animate 使有生氣"],
+["ann / enn", "年", "annual 每年的、anniversary 周年紀念"],
+["anthrop", "人", "anthropology 人類學、philanthropy 慈善"],
+["apt", "適合", "adapt 適應、aptitude 天賦"],
+["arch", "統治、首要", "monarch 君主、archenemy 主要敵人"],
+["arm", "武器", "army 軍隊、armor 盔甲"],
+["art", "技巧、藝術", "artist 藝術家、artificial 人造的"],
+["aster / astr", "星", "astronomy 天文學、asterisk 星號"],
+["athl", "競賽", "athlete 運動員、athletic 運動的"],
+["aug", "增加", "augment 增加、auction 拍賣"],
+["avi", "鳥", "aviation 航空、aviary 鳥舍"],
+["bar", "重、壓力", "barometer 氣壓計、barrier 障礙"],
+["bell", "戰爭", "rebel 反叛、belligerent 好戰的"],
+["bibli", "書", "bibliography 參考書目、bibliophile 愛書者"],
+["brev", "短", "brief 簡短的、abbreviate 縮寫"],
+["cad / cas", "落下", "cascade 瀑布、casual 隨意的"],
+["calc", "石、計算", "calculate 計算、calcium 鈣"],
+["cand", "白、發光", "candle 蠟燭、candidate 候選人"],
+["cant", "唱", "chant 吟唱、incantation 咒語"],
+["cephal", "頭", "encephalitis 腦炎、cephalopod 頭足類動物"],
+["chrom", "顏色", "chrome 鉻、monochrome 單色的"],
+["circ", "圓", "circle 圓圈、circuit 電路"],
+["civ", "公民", "civil 公民的、civilization 文明"],
+["clar", "清楚", "clarify 澄清、declare 宣告"],
+["clin", "傾斜", "incline 傾斜、decline 下降"],
+["clud / clus", "關閉", "include 包括、exclusive 專屬的"],
+["cord", "心", "cordial 熱誠的、accord 一致"],
+["cosm", "宇宙、秩序", "cosmos 宇宙、cosmetic 化妝品"],
+["cre / cresc", "生長", "create 創造、increase 增加"],
+["crypt", "隱藏", "cryptic 神秘的、encrypt 加密"],
+["culp", "過失、罪", "culprit 罪犯、culpable 應受責備的"],
+["cur", "照顧", "cure 治癒、curator 策展人"],
+["cycl", "圓、循環", "cycle 循環、bicycle 腳踏車"],
+["dem", "人民", "democracy 民主、epidemic 流行病"],
+["derm", "皮膚", "dermatology 皮膚科、epidermis 表皮"],
+["doc", "教", "doctor 醫生、document 文件"],
+["domin", "主人、統治", "dominate 支配、dominant 占優勢的"],
+["dorm", "睡", "dormitory 宿舍、dormant 休眠的"],
+["dyn", "力量", "dynamic 動態的、dynasty 朝代"],
+["eco", "家、環境", "ecology 生態學、economy 經濟"],
+["ego", "自我", "ego 自我、egocentric 自我中心的"],
+["equ", "相等", "equal 相等的、equator 赤道"],
+["err", "錯誤、徘徊", "error 錯誤、errand 差事"],
+["ethn", "民族", "ethnic 族群的、ethnography 民族誌"],
+["fall / fals", "欺騙、假", "false 假的、fallacy 謬論"],
+["fid", "信任", "confidence 信心、fidelity 忠誠"],
+["fig", "形塑", "figure 形狀、configure 設定"],
+["flor", "花", "flora 植物群、flourish 茂盛"],
+["flu / flux", "流", "fluid 流體、influence 影響"],
+["foli", "葉", "foliage 葉子、portfolio 作品集"],
+["form", "形狀", "formal 正式的、transform 轉變"],
+["fort", "強", "fortress 堡壘、fortify 加強"],
+["frag / fract", "破", "fragile 易碎的、fracture 骨折"],
+["fug", "逃", "refugee 難民、fugitive 逃亡者"],
+["fund / fus", "倒、熔、融合", "fusion 融合、confuse 使困惑"],
+["gam", "婚姻、結合", "monogamy 一夫一妻制、polygamy 多配偶制"],
+["gastr", "胃", "gastric 胃的、gastronomy 美食學"],
+["glac", "冰", "glacier 冰河、glacial 冰河的"],
+["gon", "角", "polygon 多邊形、diagonal 對角線"],
+["grad / gress", "步、走、進展", "graduate 畢業、progress 進步"],
+["grat", "感謝、喜悅", "gratitude 感謝、congratulate 祝賀"],
+["grav", "重", "gravity 重力、grave 嚴重的"],
+["greg", "群體", "congregate 聚集、segregate 隔離"],
+["heli", "太陽", "helium 氦、heliocentric 以太陽為中心的"],
+["herb", "草", "herb 香草、herbivore 草食動物"],
+["hosp / host", "客人、主人", "hospital 醫院、hostile 敵對的"],
+["ign", "火", "ignite 點燃、ignition 點火"],
+["insul", "島", "insulate 隔熱、peninsula 半島"],
+["integr", "完整", "integrate 整合、integrity 正直"],
+["jud / jur", "法律、判斷", "judge 法官、jury 陪審團"],
+["junct", "連接", "junction 交界處、conjunction 連接詞"],
+["juven", "年輕", "juvenile 青少年的、rejuvenate 使恢復活力"],
+["labor", "工作", "labor 勞工、elaborate 精心製作的"],
+["later", "邊", "lateral 側面的、bilateral 雙邊的"],
+["lect", "選、讀", "select 選擇、lecture 講座"],
+["lev", "舉起、輕", "elevator 電梯、relieve 緩解"],
+["liber", "自由", "liberty 自由、liberate 解放"],
+["lingu", "舌、語言", "language 語言、bilingual 雙語的"],
+["liter", "字母、文字", "literature 文學、literal 字面上的"],
+["lith", "石", "lithograph 石版畫、monolith 巨石"],
+["luc / lum", "光", "lucid 清楚的、illuminate 照亮"],
+["lun", "月", "lunar 月亮的、lunatic 瘋狂的"],
+["mand", "命令", "command 命令、demand 要求"],
+["mar", "海", "marine 海洋的、submarine 潛水艇"],
+["mater / matr", "母親", "maternal 母親的、matriarch 女家長"],
+["medi", "中間", "medium 媒介、mediate 調解"],
+["medic", "醫治", "medicine 藥、medical 醫療的"],
+["merg / mers", "沉浸", "emerge 出現、submerge 淹沒"],
+["morph", "形", "morphology 形態學、metamorphosis 變形"],
+["mut", "改變", "mutate 突變、commute 通勤"],
+["nat", "出生", "native 本地的、natural 自然的"],
+["nav", "船", "navy 海軍、navigate 航行"],
+["neg", "否定", "negative 否定的、neglect 忽視"],
+["neur", "神經", "neuron 神經元、neurology 神經學"],
+["nomin", "名字", "nominate 提名、denominator 分母"],
+["nov", "新", "novel 新穎的、innovate 創新"],
+["numer", "數", "number 數字、numerous 許多的"],
+["nutr", "滋養", "nutrition 營養、nutrient 養分"],
+["oct", "八", "octopus 章魚、octagon 八邊形"],
+["ocul", "眼", "ocular 眼睛的、binoculars 雙筒望遠鏡"]
 ],
 suffix:[
 ["-able / -ible","能夠……的","readable 易讀的、visible 看得見的、unstoppable 勢不可擋的"],
@@ -1284,7 +1457,49 @@ suffix:[
 ["-wise","以……方式；就……而言","clockwise 順時針、otherwise 否則、likewise 同樣地"],
 ["-age","狀態；費用；集合","courage 勇氣、baggage 行李、percentage 百分比"],
 ["-ate","動詞／名詞字尾","activate 啟動、graduate 畢業、estimate 估計"],
-["-ure","行為；結果（名詞）","failure 失敗、pressure 壓力、nature 自然"]
+["-ure","行為；結果（名詞）","failure 失敗、pressure 壓力、nature 自然"],
+["-acy", "狀態、性質", "accuracy 準確性、privacy 隱私"],
+["-ade", "行為、產物、飲料", "blockade 封鎖、lemonade 檸檬水"],
+["-aire", "人、擁有者", "millionaire 百萬富翁、questionnaire 問卷"],
+["-arium", "場所", "aquarium 水族館、planetarium 天文館"],
+["-ase", "酵素", "lactase 乳糖酶、amylase 澱粉酶"],
+["-ative", "有……傾向的", "talkative 多話的、creative 有創意的"],
+["-ator", "做某事的人或器具", "creator 創造者、calculator 計算機"],
+["-cracy", "統治、制度", "democracy 民主、bureaucracy 官僚制度"],
+["-crat", "支持某制度的人", "democrat 民主主義者、bureaucrat 官僚"],
+["-cule", "小", "molecule 分子、minuscule 極小的"],
+["-ee", "受……的人", "employee 員工、trainee 受訓者"],
+["-eer", "從事……的人", "engineer 工程師、volunteer 志工"],
+["-ery", "場所、行為、狀態", "bakery 麵包店、bravery 勇敢"],
+["-ese", "……人、……語", "Japanese 日本人、Chinese 中文"],
+["-esque", "……風格的", "picturesque 風景如畫的、grotesque 怪誕的"],
+["-ette", "小的、女性", "kitchenette 小廚房、usherette 女引座員"],
+["-fold", "倍", "twofold 兩倍的、manifold 多種多樣的"],
+["-gram", "寫、記錄、圖", "telegram 電報、diagram 圖表"],
+["-ia", "疾病、狀態、地區", "insomnia 失眠、utopia 烏托邦"],
+["-ian", "……人、專家", "musician 音樂家、historian 歷史學家"],
+["-ics", "學科、活動", "physics 物理學、economics 經濟學"],
+["-ile", "能……的、易……的", "fragile 易碎的、fertile 肥沃的"],
+["-ine", "性質、物質", "feminine 女性的、caffeine 咖啡因"],
+["-ism", "主義、制度、狀態", "tourism 觀光、optimism 樂觀主義"],
+["-itis", "發炎", "arthritis 關節炎、bronchitis 支氣管炎"],
+["-ium", "場所、元素", "stadium 體育場、calcium 鈣"],
+["-let", "小的", "booklet 小冊子、piglet 小豬"],
+["-ling", "小的、年幼的", "duckling 小鴨、weakling 弱者"],
+["-meter", "測量器具", "thermometer 溫度計、barometer 氣壓計"],
+["-metry", "測量學", "geometry 幾何學、symmetry 對稱"],
+["-nomy", "法則、學科", "astronomy 天文學、economy 經濟"],
+["-onym", "名字", "synonym 同義字、antonym 反義字"],
+["-ory", "場所、與……有關的", "laboratory 實驗室、sensory 感官的"],
+["-ose", "充滿……的、糖", "verbose 冗長的、glucose 葡萄糖"],
+["-osis", "狀態、疾病過程", "osmosis 滲透、diagnosis 診斷"],
+["-phone", "聲音、發聲器具", "microphone 麥克風、telephone 電話"],
+["-scope", "觀看器具", "telescope 望遠鏡、microscope 顯微鏡"],
+["-some", "有……性質的", "awesome 令人驚嘆的、troublesome 麻煩的"],
+["-sophy", "智慧、學問", "philosophy 哲學、theosophy 神智學"],
+["-tude", "狀態、程度", "attitude 態度、magnitude 大小"],
+["-ule", "小", "capsule 膠囊、globule 小球"],
+["-ways", "方向、方式", "sideways 側向地、lengthways 縱向地"]
 ]
 };
 
@@ -1323,7 +1538,7 @@ const BADGES = [
   ["learn-10","甜點新手","學會 10 個單字",d=>d.learned.length>=10],
   ["learn-30","字根探險家","學會 30 個單字",d=>d.learned.length>=30],
   ["learn-50","半百達人","學會 50 個單字",d=>d.learned.length>=50],
-  ["learn-100","單字派對全制霸","學會全部 100 個單字",d=>d.learned.length>=100],
+  ["learn-100","單字派對全制霸","學會全部 140 個單字",d=>d.learned.length>=140],
   ["fav-10","收藏家","收藏 10 個單字",d=>d.favorites.length>=10],
   ["quiz-10","猜字高手","拆解猜意思答對 10 題",d=>d.stats.quizCorrect>=10],
   ["quiz-30","拆解大師","拆解猜意思答對 30 題",d=>d.stats.quizCorrect>=30],
@@ -1331,6 +1546,7 @@ const BADGES = [
   ["builder-5","拼字工匠","拼字工坊完成 5 個單字",d=>d.builderWords.length>=5],
   ["builder-10","拼字主廚","拼字工坊完成 10 個單字",d=>d.builderWords.length>=10],
   ["song-10","歌詞獵人","學會 10 個歌曲單字",d=>learnedByType(d,"song")>=10],
+  ["oldies-10","老歌收藏家","學會 10 個英文老歌單字",d=>learnedByType(d,"oldies")>=10],
   ["shake-10","劇場新星","學會 10 個莎士比亞單字",d=>learnedByType(d,"shakespeare")>=10],
   ["classic-5","名著讀者","學會 5 個經典名著單字",d=>learnedByType(d,"classic")>=5],
   ["points-500","小有積蓄","累積 500 馬卡龍幣",d=>d.points>=500],
@@ -1737,6 +1953,7 @@ let activeFilter = "all";
 /* ---------- 統計 ---------- */
 $("#statWords").textContent = WORDS.length;
 $("#statSongs").textContent = WORDS.filter(w=>w.type==="song").length;
+$("#statOldies").textContent = WORDS.filter(w=>w.type==="oldies").length;
 $("#statShake").textContent = WORDS.filter(w=>w.type==="shakespeare").length;
 $("#statClassic").textContent = WORDS.filter(w=>w.type==="classic").length;
 $("#statAtlas").textContent = ATLAS.prefix.length + ATLAS.root.length + ATLAS.suffix.length;
@@ -1759,7 +1976,7 @@ function cardHTML(w){
     (i?'<span class="plus" aria-hidden="true">＋</span>':"") +
     `<span class="part ${p[2]}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></span>`
   ).join("");
-  const typeName = {song:"流行歌曲", shakespeare:"莎士比亞", classic:"經典名著"}[w.type] || w.type;
+  const typeName = {song:"流行歌曲", oldies:"英文老歌", shakespeare:"莎士比亞", classic:"經典名著"}[w.type] || w.type;
   return `<article class="card ${w.type}" data-word="${esc(w.word)}">
     <div class="card-top">
       <div>
