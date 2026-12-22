@@ -334,13 +334,14 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
                 <tr><td>答錯</td><td>不扣幣</td></tr>
               </tbody>
             </table>
-            <p class="account-note">帳號、進度與成績只存在這台裝置的瀏覽器，不上傳雲端、不蒐集學生資料。換裝置前請先匯出成績備份。</p>
+            <p class="account-note">登入後，成績會自動同步到老師的 Google Sheet 後台，方便查詢；只記錄暱稱或座號與學習成績，不記錄密碼。本機也會保存進度，換裝置前仍建議匯出備份。</p>
           </div>
         </div>
       </div>
       <div id="dashBox" style="display:none">
         <h3 id="dashHello">歡迎回來</h3>
         <p class="account-note" id="dashLevel"></p>
+        <p class="account-note" id="syncStatus">成績後台同步：登入後自動同步到老師的 Google Sheet。</p>
         <div class="progress-track" aria-label="等級進度"><div class="progress-fill" id="levelFill"></div></div>
         <div class="dash-grid">
           <div class="dash-card">馬卡龍幣<b id="dashPoints">0</b></div>
@@ -364,7 +365,7 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
       </div>
       <details>
         <summary>老師查看：這台裝置的帳號總覽</summary>
-        <p class="account-note">共用 iPad／電腦時，老師可在此查看每位學生的進度摘要（不顯示密碼）。</p>
+        <p class="account-note">共用 iPad／電腦時，老師可在此查看每位學生的進度摘要（不顯示密碼）；完整成績請到 Google Sheet 後台「馬卡龍英文單字派對-成績紀錄」查詢。</p>
         <div id="teacherOverview"></div>
       </details>
     </div>
@@ -492,7 +493,7 @@ footer{margin-top:3rem;padding:2rem 0 3rem;border-top:3px dashed var(--line);col
 <footer>
   <div class="wrap">
     <p><strong>馬卡龍英文單字派對</strong>｜字首・字根・字尾 × 經典歌曲 × 莎士比亞</p>
-    <p>作者：紅焰教學｜來源：流行歌曲・莎士比亞・經典名著｜對象：高中、高職學生｜登入帳號、進度、成績與獎勵只存在這台裝置，不上傳雲端、不蒐集學生資料。</p>
+    <p>作者：紅焰教學｜來源：流行歌曲・莎士比亞・經典名著｜對象：高中、高職學生｜登入後成績自動同步到老師的 Google Sheet 後台（只記錄暱稱或座號與學習成績，不記錄密碼）。</p>
   </div>
 </footer>
 
@@ -1381,6 +1382,58 @@ function persistProgress(){
     saveSet("macaron-learned",learned);
   }
   renderAccount();
+  if(d) scheduleScoreSync();
+}
+/* ---------- 成績後台同步（Google Sheet） ---------- */
+const SCORE_ENDPOINT = "https://script.google.com/macros/s/AKfycbypdLsaM0haSpKjg_7YJ8vUcSiI__4AV8enJsc0vu7w786Pi58Oz7iRig85QLXFAoWO/exec";
+const SCORE_CLASS_CODE = "macaron-2026";
+function deviceId(){
+  try{
+    let id = localStorage.getItem("macaron-device-id");
+    if(!id){ id = "dev-" + Math.random().toString(36).slice(2,10); localStorage.setItem("macaron-device-id", id); }
+    return id;
+  }catch(e){ return "dev-unknown"; }
+}
+let syncTimer = null;
+function scheduleScoreSync(){
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncScoreToSheet, 800);
+}
+function syncScoreToSheet(){
+  const acc = currentAccount(), d = currentData();
+  if(!acc || !d || !SCORE_ENDPOINT) return;
+  const lv = levelInfo(d.points);
+  const latest = d.activity && d.activity[0] ? (d.activity[0].time + " " + d.activity[0].text) : "";
+  const payload = {
+    classCode: SCORE_CLASS_CODE,
+    account: acc.displayName,
+    deviceId: deviceId(),
+    points: d.points,
+    level: "Lv." + lv.num + " " + lv.name,
+    learned: d.learned.length,
+    favorites: d.favorites.length,
+    quizAttempts: d.stats.quizAttempts,
+    quizCorrect: d.stats.quizCorrect,
+    accuracy: d.stats.quizAttempts ? Math.round(d.stats.quizCorrect / d.stats.quizAttempts * 100) + "%" : "—",
+    builderDone: d.stats.builderDone,
+    badges: d.badges.length,
+    loginDays: d.loginDays.length,
+    lastLogin: d.lastLogin || todayStr(),
+    latestEvent: latest
+  };
+  const statusEl = document.querySelector("#syncStatus");
+  if(statusEl) statusEl.textContent = "成績後台同步：同步中…";
+  fetch(SCORE_ENDPOINT, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+    keepalive: true
+  }).then(function(){
+    if(statusEl) statusEl.textContent = "成績後台同步：已送出（" + nowStr() + "），老師可在 Google Sheet 查詢。";
+  }).catch(function(){
+    if(statusEl) statusEl.textContent = "成績後台同步：目前連不上後台，進度已存在本機，之後學習時會再自動同步。";
+  });
 }
 function logActivity(text){
   const d=currentData(); if(!d) return;
